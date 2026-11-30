@@ -7,8 +7,9 @@ which we control for in the regression. Our equivalence handling (TCE plus a kil
 scores if a mutant is killable only by tests that encode an incidental detail; we report the raw score as well.
 
 The human reference score (\MutHuman\%) favours the hidden tests twice over: they were written with the
-gold patch in view, and killable mutants are defined over a pool that includes them, so every mutant they kill
-counts while a mutant only they would miss cannot exist. The gap to the generated files is therefore an upper
+gold patch in view, and killable mutants are defined over a pool that includes them. A suite's misses count only
+when some other test kills the mutant; a generated file's misses are often exposed by the strong human tests,
+while the human tests' misses are exposed only by the weaker generated files. The gap is therefore an upper
 bound.
 
 \textbf{Internal validity.} Each condition has one seed, so differences of a few tasks are within run-to-run noise.
