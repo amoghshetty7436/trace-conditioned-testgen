@@ -6,6 +6,11 @@ fault-detection power, and its relation to real faults is confounded by suite si
 which we control for in the regression. Our equivalence handling (TCE plus a killable denominator) can overstate
 scores if a mutant is killable only by tests that encode an incidental detail; we report the raw score as well.
 
+The human reference score (\MutHuman\%) favours the hidden tests twice over: they were written with the
+gold patch in view, and killable mutants are defined over a pool that includes them, so every mutant they kill
+counts while a mutant only they would miss cannot exist. The gap to the generated files is therefore an upper
+bound.
+
 \textbf{Internal validity.} Each condition has one seed, so differences of a few tasks are within run-to-run noise.
 The C5 rerun in \RQ{5} gives a direct estimate of that noise for Terra. The tester sees coverage feedback only on
 the patch's lines, the same in every condition. C3's summary is written by the tester model itself, so it mixes
