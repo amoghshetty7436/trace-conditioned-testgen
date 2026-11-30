@@ -3,7 +3,7 @@
 Diff-based mutation testing of every generated test file (Kimi and Terra, C1–C5 and X, both patches), plus the
 hidden human tests, on the lines the gold patch adds. Code is in `mutation/`.
 
-- `results/<instance_id>.json`: one file per task (148). Mutants (operator, line, before/after), the stable-pass
+- `task-results/<instance_id>.json`: one file per task (148). Mutants (operator, line, before/after), the stable-pass
   tests per test file, the failing tests per mutant for the generated files (`phase_gen`) and the hidden tests
   (`phase_hidden`), the revert pseudo-mutant, and fidelity against the recorded grading statuses.
 - `analysis/`: `file_scores.csv` (one row per test file), `mutants.csv`, `tasks.csv`, `summary.json`
