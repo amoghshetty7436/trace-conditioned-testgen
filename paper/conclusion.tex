@@ -1,7 +1,8 @@
 We asked whether a separate LLM tester writes better tests for a coding agent's patch when it can read the
 agent's trace. On \NTasks{} real tasks with a wrong and a correct patch each, the raw trace raised Kimi's catch rate
-by about 7 points over repository context alone and gave the most adequate files for both testers, clearly
-better than a mismatched trace; for Terra the gains were smaller and depended on the trace being from the same task. Neither tester raised
+by about 7 points over repository context alone; for Terra the gains were smaller and depended on the trace
+being from the same task. Mutation analysis found no robust difference in how thoroughly the files test the human
+fix, although higher mutation scores went with catching the real bug. Neither tester raised
 more false alarms, and most of the remaining flags on ``correct'' patches are real bugs the benchmark misses. The
 catches that only the trace makes possible come from what the agent verified or failed to verify. Once the trace
 is discarded, that reason is lost unless the tester writes it down; asking it to do so is cheap, but written

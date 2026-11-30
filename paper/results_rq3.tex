@@ -60,41 +60,53 @@ A vs B & $\Delta$ [95\% CI] & A/B & $p$ & $\Delta$ [95\% CI] & A/B & $p$ \\
 points; A/B: tasks where A or B is higher; $p$: Wilcoxon signed-rank test on non-tied tasks.
 \end{table}
 
-\textbf{The matching trace beats a mismatched one; its edge over no trace is small.} Figure~\ref{fig:mut} and
-Table~\ref{tab:mut} give the scores. For both testers the raw trace (C5) is the best condition, but the
-differences are a few points. Against the mismatched trace the gain is significant for both testers: Kimi's C5
-files kill \KimiMutCfive\% of killable mutants against \KimiMutX\% for X (\MutKimiCfiveXd{} points,
-$p=\MutKimiCfiveXp$) and Terra's \TerraMutCfive\% against \TerraMutX\% (\MutTerraCfiveXd{} points,
-$p=\MutTerraCfiveXp$). Against repository context alone (C2) it is not: \MutKimiCfiveCtwod{} points for Kimi
-($p=\MutKimiCfiveCtwop$) and \MutTerraCfiveCtwod{} for Terra ($p=\MutTerraCfiveCtwop$). The summary (C3) and
-structured view (C4) lie between C2 and C5. Repository context alone (C2 over C1) does not change the score.
+\textbf{Under our main rule, the raw trace ranks first.} Figure~\ref{fig:mut} and Table~\ref{tab:mut} score each
+file on its tests that pass twice on $P_g$. Under this rule C5 is the best condition for both testers and beats the
+mismatched trace (Kimi \MutKimiCfiveXd{} points, $p=\MutKimiCfiveXp$; Terra \MutTerraCfiveXd{}, $p=\MutTerraCfiveXp$),
+but its edge over repository context alone is not significant (Kimi \MutKimiCfiveCtwod{}, $p=\MutKimiCfiveCtwop$;
+Terra \MutTerraCfiveCtwod{}, $p=\MutTerraCfiveCtwop$).
 
-\textbf{For Kimi the gain sits in files written for the wrong patch.} There the tester has to look past the
-agent's code, and the trace shows where the agent's reading may be off. On wrong patches Kimi's C5 files score
-\MutWKimiCfiveCtwod{} points above C2 ($p=\MutWKimiCfiveCtwop$) and \MutWKimiCfiveXd{} above X
-($p=\MutWKimiCfiveXp$); on correct patches all matching conditions are within three points. Terra shows no such
-split (\MutWTerraCfiveCtwod{} points over C2 on wrong patches). These are post-hoc subgroup tests and should be read
-as such.
+\textbf{That ranking does not survive a stricter treatment of partly failing files.} Many files mix tests that
+pass on the human fix with tests that fail on it: \KimiPartlyMin--\KimiPartlyMax\% of Kimi's files and
+\TerraPartlyMin--\TerraPartlyMax\% of Terra's, in every condition. (Files written for a wrong patch often contain
+locked-in tests, which fail on $P_g$ by definition.) The main rule scores such a file on its passing tests only,
+so a file with one passing test and five failing ones counts as fully usable. Table~\ref{tab:sens} gives two
+alternatives. Keeping only \emph{clean} files, where every collected test passes on $P_g$, all six conditions lie
+within two points of each other for both testers. Scoring a partly failing file as zero erases the differences too
+(C5 vs X: Kimi \StrictKimiCfiveXd{} points, $p=\StrictKimiCfiveXp$; Terra \StrictTerraCfiveXd{}, $p=\StrictTerraCfiveXp$).
+The differences under the main rule therefore come from how many tests in a file fail on the human fix and how
+partly failing files are counted, not from how thoroughly the passing tests check the fix. We read the
+condition differences in Table~\ref{tab:mut} as exploratory.
 
-\textbf{Part of the difference is whether a file runs at all.} A file whose tests all fail on the human fix scores
-zero. The ``usable only'' rows remove such files; the gaps shrink but the order stays: C5 is still each tester's
-best condition and X Terra's worst. The mismatched trace hurts Kimi mostly here: 19\% of Kimi's X files have no
-test that passes on $P_g$, against 13 to 15\% in the other conditions. The trace of another task leads the tester to
-assert behaviour this task does not have.
+\begin{table}[t]
+\caption{Sensitivity of the mean mutation score (\%) to the treatment of files with tests that fail on $P_g$.}
+\label{tab:sens}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Tester & Rule & C1 & C2 & C3 & C4 & C5 & X \\
+\midrule
+\SensRows
+\bottomrule
+\end{tabular}}
+\end{table}
 
 \textbf{Generated tests are less adequate than the human tests but cover other ground.} The hidden tests score
 \MutHuman\%, above every condition. Yet \NGenOnly{} killable mutants (\NGenOnlyPct\%) are killed only by
 generated tests and by no hidden test, so the two suites are complementary. Statement deletion and constant
 replacement are the mutants most often left alive by everyone (Table~\ref{tab:ops}).
 
-\textbf{Mutation score goes with catching the real bug.} Over the \ScN{} files written for wrong patches, the files
-that catch the bug have a mean score of \ScCaught\% against \ScMissed\% for those that miss it (point-biserial
-$r=\ScR$). In a logistic model of catching on mutation score and the log of the number of usable tests, the score
-keeps a clear effect (coefficient \ScCoef{} per unit of score, $p<10^{-9}$), so it is not just a proxy for file
-size. Mutation score is therefore a reasonable second measure of these files, and the two measures agree that the
-raw trace helps Kimi most.
+\textbf{Mutation score goes with catching the real bug, under every rule.} Over the \ScN{} files written for
+wrong patches, the files that catch the bug have a mean score of \ScCaught\% against \ScMissed\% for those that miss
+it (point-biserial $r=\ScR$). In a logistic model of catching on mutation score and the log of the number of usable
+tests, the score keeps a clear effect (coefficient \ScCoef{}, $p<10^{-9}$). The association is weaker but still
+clear among clean files only ($r=\ScCleanR$, $n=\ScCleanN$) and with partly failing files scored as zero
+($r=\ScStrictR$).
 
-\textbf{Never-killed mutants.} We read a random sample of 30 mutants no test killed. We judged 8 equivalent or not
+\textbf{Never-killed mutants.} Our mutator places edits by syntax-tree position and skips docstrings, so no
+mutant edits documentation text: docstrings are excluded explicitly, and edits to any other bare string statement
+compile to identical bytecode and are removed by TCE. We read a random sample of 30 mutants no test killed. We judged 8 equivalent or not
 observable through any public interface (changes to log messages, printed output or type annotations). Most of the
 rest change entries of constant tables (for example, the control-word map in striprtf) that no test reads; they are
 real gaps that neither the human nor the generated tests cover.
@@ -112,7 +124,8 @@ Op. & Change & $n$ & Killable \% & Human \% \\
 \end{tabular}
 \end{table}
 
-\textbf{Answer to RQ3.} The trace of the same run gives the most adequate files for both testers, and clearly
-more adequate ones than another task's trace, but its gain over repository context alone is a few points and not
-significant over all files. For Kimi it is concentrated in files written for wrong patches. Higher mutation scores
-go with catching the agent's real bug, independent of the number of tests.
+\textbf{Answer to RQ3.} We find no robust difference in test adequacy between conditions. Under our main
+rule the raw trace ranks first and beats a mismatched trace, but the ranking disappears when partly failing files
+are dropped or scored as zero, so it reflects how many of a file's tests fail on the human fix rather than how
+well the passing tests pin it down. Mutation score is still associated with catching the agent's real bug under
+every rule.

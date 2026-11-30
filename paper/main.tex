@@ -41,9 +41,9 @@ trace from a different task. A test \emph{catches} a wrong patch when it fails o
 human fix. With the trace, Kimi catches \KimiCfivePct\% of wrong patches against \KimiCtwoPct\% with repository
 context alone, and Terra catches \TerraCfivePct\% against \TerraXPct\% with a mismatched trace (paired exact test,
 $p=\TerraCfiveXp$). False alarms do not rise. Mutation analysis on the lines of the human fix
-(\NMutants{} mutants, \NFiles{} test files) ranks the raw trace first for both testers and clearly above a mismatched trace (Kimi
-\KimiMutCfive\% against \KimiMutX\% of killable mutants), though only a few points above no trace; files with
-higher mutation scores are more likely to catch the agent's real bug. To address what happens once the trace is gone, we
+(\NMutants{} mutants, \NFiles{} test files) finds no robust difference in test adequacy between conditions: the raw trace ranks first under our main
+scoring rule, but the ranking disappears when files with tests that fail on the human fix are dropped or scored as
+zero. Files with higher mutation scores are more likely to catch the agent's real bug under every rule. To address what happens once the trace is gone, we
 compare three ways of writing the tester's trace-derived assumptions into the test file. Without being asked, testers keep nothing of the trace in the test. Asking for
 written assumptions costs about \DocCompExtra\% more output and leaves catch rates within run-to-run noise, but
 neither generation-time nor post-hoc assumption notes helped an LLM reader tell real bugs from wrong tests. We
@@ -256,7 +256,9 @@ lower every score equally, and we inspect a sample of never-killed mutants by ha
 \emph{Which tests count.} For each file, only tests that pass on unmutated $P_g$ in two consecutive runs; a test
 that fails on $P_g$ would kill every mutant for free, and the double run removes flaky tests. A file kills a
 mutant if any counted test fails, errors, disappears (an import-time crash) or exceeds four times the baseline
-time plus 20\,s. A file with no counted tests scores zero.
+time plus 20\,s. A file with no counted tests scores zero. Because this rule scores a partly failing file on its
+passing tests only, we also report two alternatives: \emph{clean files only} (every collected test passes on
+$P_g$) and \emph{strict} (a file with any test failing on $P_g$ scores zero).
 
 \emph{Reference suite.} The hidden human tests are run on the same mutants, giving a human reference point.
 

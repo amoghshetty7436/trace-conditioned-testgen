@@ -1,18 +1,17 @@
 \subsection{What the results mean}
-\textbf{The trace helps when the tester reads the evidence itself.} Across both measures the raw trace (C5)
-is the most useful view: it gives Kimi the most catches and both testers the highest mutation scores. The two
-condensed views are weaker. The summary (C3) helps Kimi catch bugs about as much as the raw trace but raises
-mutation scores less, and the structured view (C4) does neither reliably. A plausible
+\textbf{The trace helps catch bugs; it does not clearly make tests more thorough.} The raw trace (C5) and the
+summary (C3) give Kimi the most catches, and the raw trace is Terra's best condition on catches. Mutation analysis
+does not show a matching gain in adequacy: the conditions differ only under our most lenient scoring rule, and those
+differences vanish once partly failing files are dropped or scored as zero. The trace seems to help the tester aim a
+few tests at the agent's weak spot rather than write a more thorough file overall. A plausible
 reading, supported by \RQ{4}, is that what matters is small and specific (a quick check the agent ran and
 misread, an alternative it dropped), and a summary keeps the conclusion but loses the detail a test can be built
 on.
 
 \textbf{Content matters for one tester and length for the other.} For Terra the matching trace beats a trace from
 another task on catches, and the mismatched trace is worse than none. For Kimi the mismatched trace catches nearly
-as many bugs as the matching one, but its files kill fewer mutants (significantly, $p=\MutKimiCfiveXp$) and
-more of them do not run on the human fix.
-So a long log makes Kimi test more aggressively whatever it is about, and only the matching log turns that into
-tests of the right behaviour. A study with a single tester, or with catch rate as the only measure, would have
+as many bugs as the matching one, and more of its files have no test that passes on the human fix.
+So a long log makes Kimi test more aggressively whatever it is about. A study with a single tester would have
 drawn a different conclusion about why the trace helps.
 
 \textbf{The trace can also mislead.} Locked-in tests, which encode the agent's behaviour where it differs from the
@@ -61,9 +60,10 @@ environment or inputs, which were rare among the trace-only catches of \RQ{4}.
 \subsection{Recommendations}
 \begin{itemize}
 \item Give a test-writing model the agent's raw trace, not a summary of it, when the budget allows; the raw trace
-was the best or tied-best condition for both testers on both measures.
-\item Evaluate trace-conditioned testers with a mismatched-trace control and with more than one measure; catch
-rate alone cannot tell a relevant trace from a long one.
+was the best or tied-best condition for catching wrong patches with both testers.
+\item Evaluate trace-conditioned testers with a mismatched-trace control; catch rate alone cannot tell a relevant
+trace from a long one. When using mutation score to compare generated files, report how files with tests that fail
+on the reference fix are treated, since that choice alone can create or erase differences.
 \item Ask the tester to write its assumptions into the docstrings. It is cheap and does not hurt catching, and
 it lets a reviewer see when a test rests on the agent's reading of the issue rather than the issue itself.
 \item Keep a provenance record (for example our sidecar format) when the trace itself cannot be kept, so an audit

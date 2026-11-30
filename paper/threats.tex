@@ -4,7 +4,8 @@ manual review. False-alarm rates are therefore upper bounds, and the \RQ{5} tria
 direction. Mutation score measures how well tests pin down the gold patch's added lines; it is a proxy for
 fault-detection power, and its relation to real faults is confounded by suite size~\cite{papadakis2018subsuming},
 which we control for in the regression. Our equivalence handling (TCE plus a killable denominator) can overstate
-scores if a mutant is killable only by tests that encode an incidental detail; we report the raw score as well.
+scores if a mutant is killable only by tests that encode an incidental detail. Scores also depend on how files with tests failing on the human fix are
+counted; Table~\ref{tab:sens} shows that this choice decides whether conditions differ at all.
 
 The human reference score (\MutHuman\%) favours the hidden tests twice over: they were written with the
 gold patch in view, and killable mutants are defined over a pool that includes them. A suite's misses count only

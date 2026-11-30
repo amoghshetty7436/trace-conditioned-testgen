@@ -118,3 +118,32 @@ for t, name in (("kimi", "Kimi"), ("terra", "Terra")):
         L.append(f"\\newcommand{{\\{key}d}}{{{100 * df_.mean():+.1f}}}")
         L.append(f"\\newcommand{{\\{key}p}}{{{_st.wilcoxon(nz).pvalue:.3f}}}")
 (P / "rq3numbers.tex").write_text("\n".join(L) + "\n")
+
+# sensitivity to the treatment of partly-failing files (mutation/sensitivity.py)
+sv = json.load(open(A / "sensitivity.json"))
+rows = []
+for t, name in (("kimi", "Kimi"), ("terra", "Terra")):
+    for k, lab in (("lenient", "passing tests only"), ("clean_only", "clean files only"), ("strict", "partly failing = 0")):
+        v = sv[t][k]
+        best = max(v[c] for c in C)
+        rows.append(f"{name if k == 'lenient' else ''} & {lab} & " + " & ".join(
+            (f"\\textbf{{{v[c]:.1f}}}" if v[c] == best else f"{v[c]:.1f}") for c in C) + " \\\\")
+    v = sv[t]["clean_share_pct"]
+    rows.append(f" & clean files (\\%) & " + " & ".join(f"{v[c]:.0f}" for c in C) + " \\\\")
+    if t == "kimi":
+        rows.append("\\midrule")
+L.append("\\newcommand{\\SensRows}{" + "\n".join(rows) + "}")
+for t, name in (("kimi", "Kimi"), ("terra", "Terra")):
+    for a, b in (("C5", "C2"), ("C5", "X")):
+        q = sv[t][f"strict: {a} vs {b}"]
+        key = f"Strict{name}{a}{b}".replace("2", "two").replace("5", "five")
+        L.append(f"\\newcommand{{\\{key}d}}{{{q['diff']:+.1f}}}")
+        L.append(f"\\newcommand{{\\{key}p}}{{{q['p']:.2f}}}")
+    pf = sv[t]["partly_failing_share_pct"]
+    L.append(f"\\newcommand{{\\{name}PartlyMin}}{{{min(pf.values()):.0f}}}")
+    L.append(f"\\newcommand{{\\{name}PartlyMax}}{{{max(pf.values()):.0f}}}")
+for k, v in sv["score_vs_catch"].items():
+    key = {"lenient": "Len", "clean_only": "Clean", "strict": "Strict"}[k]
+    L.append(f"\\newcommand{{\\Sc{key}R}}{{{v['r']:.2f}}}")
+    L.append(f"\\newcommand{{\\Sc{key}N}}{{{v['n']}}}")
+(P / "rq3numbers.tex").write_text("\n".join(L) + "\n")
