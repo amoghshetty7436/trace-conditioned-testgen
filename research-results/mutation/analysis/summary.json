@@ -1,0 +1,419 @@
+{
+  "tasks": 148,
+  "tasks_ok": 143,
+  "status": {
+    "ok": 143,
+    "no_mutants": 5
+  },
+  "mutants": 1908,
+  "killable": 1533,
+  "hidden_killed": 1300,
+  "fidelity_mean": 0.9804744928594764,
+  "fidelity_perfect_tasks": 131,
+  "revert_check": {
+    "true": 142,
+    "null": 1
+  },
+  "tasks_with_killable": 143,
+  "mean_score_pct": {
+    "kimi|0": {
+      "C1": 62.4,
+      "C2": 64.1,
+      "C3": 66.8,
+      "C4": 67.3,
+      "C5": 71.7,
+      "X": 64.9
+    },
+    "kimi|0|n": {
+      "C1": 143,
+      "C2": 143,
+      "C3": 143,
+      "C4": 143,
+      "C5": 143,
+      "X": 143
+    },
+    "kimi|1": {
+      "C1": 75.5,
+      "C2": 75.2,
+      "C3": 76.8,
+      "C4": 76.5,
+      "C5": 73.8,
+      "X": 67.9
+    },
+    "kimi|1|n": {
+      "C1": 143,
+      "C2": 143,
+      "C3": 143,
+      "C4": 143,
+      "C5": 143,
+      "X": 143
+    },
+    "kimi|all": {
+      "C1": 68.9,
+      "C2": 69.6,
+      "C3": 71.8,
+      "C4": 71.9,
+      "C5": 72.8,
+      "X": 66.4
+    },
+    "kimi|all|n": {
+      "C1": 286,
+      "C2": 286,
+      "C3": 286,
+      "C4": 286,
+      "C5": 286,
+      "X": 286
+    },
+    "terra|0": {
+      "C1": 51.3,
+      "C2": 50.8,
+      "C3": 51.2,
+      "C4": 49.5,
+      "C5": 52.0,
+      "X": 48.0
+    },
+    "terra|0|n": {
+      "C1": 131,
+      "C2": 131,
+      "C3": 131,
+      "C4": 130,
+      "C5": 130,
+      "X": 130
+    },
+    "terra|1": {
+      "C1": 68.3,
+      "C2": 63.6,
+      "C3": 66.6,
+      "C4": 64.9,
+      "C5": 67.9,
+      "X": 63.9
+    },
+    "terra|1|n": {
+      "C1": 130,
+      "C2": 130,
+      "C3": 130,
+      "C4": 130,
+      "C5": 130,
+      "X": 130
+    },
+    "terra|all": {
+      "C1": 59.8,
+      "C2": 57.2,
+      "C3": 58.9,
+      "C4": 57.2,
+      "C5": 59.9,
+      "X": 55.9
+    },
+    "terra|all|n": {
+      "C1": 261,
+      "C2": 261,
+      "C3": 261,
+      "C4": 260,
+      "C5": 260,
+      "X": 260
+    },
+    "human": 90.0
+  },
+  "paired": {
+    "kimi: C2 vs C1": {
+      "n_tasks": 143,
+      "mean_diff_pts": 0.69,
+      "ci95": [
+        -3.66,
+        5.06
+      ],
+      "a_better": 42,
+      "b_better": 40,
+      "ties": 61,
+      "wilcoxon_p": 0.6746
+    },
+    "kimi: C3 vs C2": {
+      "n_tasks": 143,
+      "mean_diff_pts": 2.18,
+      "ci95": [
+        -2.22,
+        6.59
+      ],
+      "a_better": 41,
+      "b_better": 37,
+      "ties": 65,
+      "wilcoxon_p": 0.3924
+    },
+    "kimi: C4 vs C2": {
+      "n_tasks": 143,
+      "mean_diff_pts": 2.3,
+      "ci95": [
+        -1.96,
+        6.58
+      ],
+      "a_better": 38,
+      "b_better": 35,
+      "ties": 70,
+      "wilcoxon_p": 0.4639
+    },
+    "kimi: C5 vs C2": {
+      "n_tasks": 143,
+      "mean_diff_pts": 3.14,
+      "ci95": [
+        -1.64,
+        7.71
+      ],
+      "a_better": 42,
+      "b_better": 34,
+      "ties": 67,
+      "wilcoxon_p": 0.2031
+    },
+    "kimi: C5 vs X": {
+      "n_tasks": 143,
+      "mean_diff_pts": 6.35,
+      "ci95": [
+        1.27,
+        11.12
+      ],
+      "a_better": 53,
+      "b_better": 31,
+      "ties": 59,
+      "wilcoxon_p": 0.0118
+    },
+    "kimi: C3 vs X": {
+      "n_tasks": 143,
+      "mean_diff_pts": 5.39,
+      "ci95": [
+        -0.29,
+        10.64
+      ],
+      "a_better": 49,
+      "b_better": 36,
+      "ties": 58,
+      "wilcoxon_p": 0.047
+    },
+    "kimi: X vs C2": {
+      "n_tasks": 143,
+      "mean_diff_pts": -3.21,
+      "ci95": [
+        -8.15,
+        1.88
+      ],
+      "a_better": 41,
+      "b_better": 47,
+      "ties": 55,
+      "wilcoxon_p": 0.2358
+    },
+    "terra: C2 vs C1": {
+      "n_tasks": 131,
+      "mean_diff_pts": -2.62,
+      "ci95": [
+        -7.25,
+        1.74
+      ],
+      "a_better": 38,
+      "b_better": 30,
+      "ties": 63,
+      "wilcoxon_p": 0.716
+    },
+    "terra: C3 vs C2": {
+      "n_tasks": 131,
+      "mean_diff_pts": 1.73,
+      "ci95": [
+        -1.61,
+        5.33
+      ],
+      "a_better": 30,
+      "b_better": 32,
+      "ties": 69,
+      "wilcoxon_p": 0.5417
+    },
+    "terra: C4 vs C2": {
+      "n_tasks": 130,
+      "mean_diff_pts": -0.13,
+      "ci95": [
+        -4.28,
+        4.12
+      ],
+      "a_better": 30,
+      "b_better": 34,
+      "ties": 66,
+      "wilcoxon_p": 0.8724
+    },
+    "terra: C5 vs C2": {
+      "n_tasks": 130,
+      "mean_diff_pts": 2.57,
+      "ci95": [
+        -1.69,
+        6.89
+      ],
+      "a_better": 36,
+      "b_better": 31,
+      "ties": 63,
+      "wilcoxon_p": 0.3246
+    },
+    "terra: C5 vs X": {
+      "n_tasks": 130,
+      "mean_diff_pts": 4.0,
+      "ci95": [
+        0.19,
+        7.95
+      ],
+      "a_better": 41,
+      "b_better": 26,
+      "ties": 63,
+      "wilcoxon_p": 0.0437
+    },
+    "terra: C3 vs X": {
+      "n_tasks": 130,
+      "mean_diff_pts": 3.17,
+      "ci95": [
+        0.16,
+        6.36
+      ],
+      "a_better": 36,
+      "b_better": 26,
+      "ties": 68,
+      "wilcoxon_p": 0.0777
+    },
+    "terra: X vs C2": {
+      "n_tasks": 130,
+      "mean_diff_pts": -1.43,
+      "ci95": [
+        -5.0,
+        2.2
+      ],
+      "a_better": 23,
+      "b_better": 41,
+      "ties": 66,
+      "wilcoxon_p": 0.2539
+    }
+  },
+  "ops": {
+    "AOR": {
+      "n": 121,
+      "killable": 0.76,
+      "hidden": 0.727
+    },
+    "ARG": {
+      "n": 139,
+      "killable": 0.849,
+      "hidden": 0.712
+    },
+    "ASR": {
+      "n": 13,
+      "killable": 0.769,
+      "hidden": 0.692
+    },
+    "BCR": {
+      "n": 8,
+      "killable": 0.875,
+      "hidden": 0.875
+    },
+    "COR": {
+      "n": 77,
+      "killable": 0.896,
+      "hidden": 0.844
+    },
+    "CRP": {
+      "n": 656,
+      "killable": 0.7,
+      "hidden": 0.495
+    },
+    "MEM": {
+      "n": 21,
+      "killable": 1.0,
+      "hidden": 0.857
+    },
+    "NEG": {
+      "n": 189,
+      "killable": 0.931,
+      "hidden": 0.894
+    },
+    "ROR": {
+      "n": 105,
+      "killable": 0.81,
+      "hidden": 0.695
+    },
+    "RVR": {
+      "n": 120,
+      "killable": 0.942,
+      "hidden": 0.892
+    },
+    "SDL": {
+      "n": 426,
+      "killable": 0.833,
+      "hidden": 0.732
+    },
+    "UOD": {
+      "n": 33,
+      "killable": 0.848,
+      "hidden": 0.848
+    }
+  },
+  "score_vs_catch": {
+    "n_files": 1576,
+    "pointbiserial_r": 0.351,
+    "p": 8.481641514144323e-47,
+    "mean_score_caught": 79.1,
+    "mean_score_missed": 50.3,
+    "logit": {
+      "Intercept": {
+        "coef": -2.133,
+        "p": 1.8074004306249607e-50
+      },
+      "score": {
+        "coef": 1.611,
+        "p": 1.880379088149878e-15
+      },
+      "log_tests": {
+        "coef": 0.382,
+        "p": 2.7604786392344555e-05
+      }
+    }
+  },
+  "n_files_kimi_terra": 3279,
+  "n_files_usable": 2698,
+  "mean_score_usable_pct": {
+    "kimi": {
+      "C1": 80.1,
+      "C2": 82.3,
+      "C3": 83.8,
+      "C4": 82.9,
+      "C5": 84.3,
+      "X": 82.2
+    },
+    "terra": {
+      "C1": 72.6,
+      "C2": 73.1,
+      "C3": 73.9,
+      "C4": 74.0,
+      "C5": 74.9,
+      "X": 71.6
+    }
+  },
+  "usable_share_pct": {
+    "kimi": {
+      "C1": 86.0,
+      "C2": 84.6,
+      "C3": 85.7,
+      "C4": 86.7,
+      "C5": 86.4,
+      "X": 80.8
+    },
+    "terra": {
+      "C1": 82.4,
+      "C2": 78.2,
+      "C3": 79.7,
+      "C4": 77.3,
+      "C5": 80.0,
+      "X": 78.1
+    }
+  },
+  "doc_mutation": {
+    "tasks": 39,
+    "C5orig": 55.2,
+    "C5rerun": 57.5,
+    "C5D": 59.1,
+    "paired": {
+      "n": 78,
+      "mean_diff_pts": 1.69,
+      "wilcoxon_p": 0.784
+    }
+  }
+}

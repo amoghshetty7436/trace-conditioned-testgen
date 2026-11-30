@@ -1,0 +1,36 @@
+{
+  "schema": "ttg-test-provenance/0.1",
+  "task": "awslabs__aws-cfn-template-flip-43",
+  "test_file": "tests/test_ttg_generated.py",
+  "test_file_sha256": "b5a5eba0ab3819b1c35b3e96d491af5c97092ee4fd8a2442a6a3a1471147f74c",
+  "producer": "Qwen3-Coder-480B (OpenHands)",
+  "tester": "Kimi-K3.1-Pro",
+  "condition": "C5",
+  "trace": {
+    "trajectory_id": "chatcmpl-635c85bdc2f4fcf932ddb0f6de168cf0",
+    "sha256": "d9e8a856b935de506da18c3f083d57bd6ee9953b7fbf904d5e3fbb633c86286a",
+    "archived": true
+  },
+  "tests": [
+    {
+      "test": "test_issue_output_keeps_plain_keys_and_non_numeric_strings",
+      "evidence_kind": "unchecked assumption",
+      "trace_part": "reasoning",
+      "span": "The fact that keys are quoted is secondary.",
+      "span_verbatim_in_trace": "yes",
+      "confidence": "high",
+      "note": "Agent noticed keys were now quoted and dismissed it; tester checked keys and names stay plain.",
+      "human_checked": false
+    },
+    {
+      "test": "test_plain_strings_and_keys_retain_their_existing_style",
+      "evidence_kind": "unchecked assumption",
+      "trace_part": "reasoning",
+      "span": "But I realize that quoting keys might not be ideal from a readability standpoint.",
+      "span_verbatim_in_trace": "yes",
+      "confidence": "high",
+      "note": "Same dismissed concern, on an ordinary string.",
+      "human_checked": false
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "ttg-test-provenance/0.1",
+  "task": "Parietal-INRIA__fmralign-115",
+  "test_file": "fmralign/tests/test_ttg_generated.py",
+  "test_file_sha256": "88b210cf79efe79aec821e1670440952af02102c41f81cfbada10ceab60d010b",
+  "producer": "Qwen3-Coder-480B (OpenHands)",
+  "tester": "Kimi-K3.1-Pro",
+  "condition": "C5",
+  "trace": {
+    "trajectory_id": "chatcmpl-b40879c0b738a5f6252501c5bd356450",
+    "sha256": "1f744bea4f073fdbec796edeaa8707b1827e648679543ab7e835ef62debafeb1",
+    "archived": true
+  },
+  "tests": [
+    {
+      "test": "test_fit_one_contrast_from_3d_subject_images",
+      "evidence_kind": "no trace link",
+      "trace_part": "none",
+      "span": "(only the agent restating the issue: \"Input images: 3D ... Template: 4D (spatial + sample dimension: x, y, z, 1)\")",
+      "span_verbatim_in_trace": "n/a",
+      "confidence": "medium",
+      "note": "Issue-level test; the cut raw trace stops before the agent's fix.",
+      "human_checked": true
+    }
+  ]
+}

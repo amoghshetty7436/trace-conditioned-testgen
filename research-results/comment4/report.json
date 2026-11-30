@@ -1,0 +1,209 @@
+{
+ "generation": {
+  "pairs": 80,
+  "tasks": 40,
+  "C5orig": {
+   "caught": 17,
+   "n_wrong": 40,
+   "false_alarms": 1,
+   "n_correct": 40,
+   "locked_in_runs": 15,
+   "tests_per_file": 2.65,
+   "broken_per_file": 0.6,
+   "docstring_pct": 47.8,
+   "assumption_test_pct": 0.0,
+   "header_pct": 0.0,
+   "header_items_mean": 0.0,
+   "mentions_agent_pct": 1.3,
+   "prompt_tokens": 66160,
+   "completion_tokens": 3169,
+   "coverage": 0.355
+  },
+  "C5": {
+   "caught": 18,
+   "n_wrong": 40,
+   "false_alarms": 1,
+   "n_correct": 40,
+   "locked_in_runs": 11,
+   "tests_per_file": 2.73,
+   "broken_per_file": 0.66,
+   "docstring_pct": 54.9,
+   "assumption_test_pct": 0.0,
+   "header_pct": 0.0,
+   "header_items_mean": 0.0,
+   "mentions_agent_pct": 1.3,
+   "prompt_tokens": 68711,
+   "completion_tokens": 3358,
+   "coverage": 0.367
+  },
+  "C5D": {
+   "caught": 16,
+   "n_wrong": 40,
+   "false_alarms": 0,
+   "n_correct": 40,
+   "locked_in_runs": 13,
+   "tests_per_file": 3.2,
+   "broken_per_file": 0.54,
+   "docstring_pct": 100.0,
+   "assumption_test_pct": 72.3,
+   "header_pct": 100.0,
+   "header_items_mean": 3.82,
+   "mentions_agent_pct": 0.0,
+   "prompt_tokens": 66344,
+   "completion_tokens": 3892,
+   "coverage": 0.372
+  },
+  "paired_catch": {
+   "C5D_vs_C5": {
+    "a_only": 1,
+    "b_only": 3,
+    "p": 0.625
+   },
+   "C5D_vs_C5orig": {
+    "a_only": 1,
+    "b_only": 2,
+    "p": 1.0
+   },
+   "C5_vs_C5orig": {
+    "a_only": 3,
+    "b_only": 2,
+    "p": 1.0
+   }
+  },
+  "paired_fa": {
+   "C5D_vs_C5": {
+    "a_only": 0,
+    "b_only": 1,
+    "p": 1.0
+   },
+   "C5_vs_C5orig": {
+    "a_only": 0,
+    "b_only": 0,
+    "p": 1.0
+   }
+  }
+ },
+ "generation_examples": [
+  {
+   "task": "Delgan__loguru-1299",
+   "test": "test_explicit_colorize_true_overrides_no_color",
+   "doc": "\"\"\"An explicit colorize=True request still emits ANSI color despite NO_COLOR.\n\n    The no-color.org specification allows an explicit user command-line or configuration choice\n    to override NO_COLOR. Assumption: Loguru's explicit colorize=True API argument is such an\n    application-level override rather than automatic default color selection.\n    \"\"\""
+  },
+  {
+   "task": "agronholm__anyio-841",
+   "test": "test_checkpoint_if_cancelled_accepts_native_current_task",
+   "doc": "\"\"\"Check cancellation checkpointing does not assert for a native current task.\n\n    The issue reports an AssertionError when current_task() returns _asyncio.Task and\n    checkpoint_if_cancelled() uses it to look up AnyIO task state.\n\n    Assumption: an uncancelled task with no active cancellation scope should make this\n    operation a no-op.\n    \"\"\""
+  },
+  {
+   "task": "fox-it__dissect.cstruct-88",
+   "test": "test_tabs_inside_define_expression_are_treated_as_spaces",
+   "doc": "\"\"\"Tabs between expression tokens must work as spaces, as required by the issue.\n\n    Assumption: The issue applies to whitespace within the constant expression, not merely to\n    whitespace immediately before a comment.\n    \"\"\""
+  },
+  {
+   "task": "iris-hep__func_adl-149",
+   "test": "test_missing_field_on_dictionary_literal_is_still_reported",
+   "doc": "\"\"\"Known typed dictionary fields must still catch misspellings, as requested by the issue.\n\n    Assumption: A missing non-call attribute is a record-field lookup, whereas\n    `Zip()` is a method call and must be permitted as an unknown function.\n    \"\"\""
+  },
+  {
+   "task": "kellyjonbrazil__jc-593",
+   "test": "test_df_bare_block_size_suffixes_are_binary",
+   "doc": "\"\"\"Check bare GNU df suffixes are binary and equal their explicit IEC forms.\n\n    The issue requires k/K and \"similar suffixes\" to be binary rather than\n    decimal, so a df value with each bare suffix must normalize to its binary\n    byte value.\n    Assumption: M and G are representative higher-order suffixes meant by\n    the issue's phrase \"and similar suffixes\".\n    \"\"\""
+  },
+  {
+   "task": "pdm-project__pdm-3393",
+   "test": "test_add_custom_dev_group_does_not_duplicate_legacy_editable_group",
+   "doc": "\"\"\"``pdm add -dG lint`` creates ``lint`` and never copies editable legacy requirements.\n\n    The issue explicitly requires a requested custom group to be used and\n    requires groups containing editable requirements in\n    ``tool.pdm.dev-dependencies`` not to be duplicated in\n    ``dependency-groups``.\n    Assumption: a locally available normal package is sufficient to exercise\n    the group-selection behavior, so this test uses ``requests`` instead of\n    the issue's example package.\n    \"\"\""
+  },
+  {
+   "task": "tobymao__sqlglot-4448",
+   "test": "test_default_keyword_is_preserved_in_mixed_and_multi_row_values",
+   "doc": "\"\"\"Check DEFAULT remains SQL syntax in VALUES edge cases implied by the reported conversion bug.\n\n    Assumption: DEFAULT can occur beside ordinary values, in multiple inserted rows, and with\n    different input casing without being converted into a quoted identifier.\n    \"\"\""
+  }
+ ],
+ "annotation": {
+  "notrace": {
+   "files": 102,
+   "accepted": 102,
+   "first_try": 102,
+   "assumption_test_pct": 100.0,
+   "header_items_mean": 6.63,
+   "mentions_agent_pct": 2.9,
+   "completion_tokens": 1593
+  },
+  "trace": {
+   "files": 102,
+   "accepted": 102,
+   "first_try": 101,
+   "assumption_test_pct": 100.0,
+   "header_items_mean": 5.84,
+   "mentions_agent_pct": 50.0,
+   "completion_tokens": 1686
+  }
+ },
+ "triage": {
+  "files": 102,
+  "plain": {
+   "n_bug": 51,
+   "n_fa": 51,
+   "bug_recognized_pct": 90.2,
+   "false_alarm_recognized_pct": 7.8,
+   "balanced_acc_pct": 49.0,
+   "unparsed": 0
+  },
+  "notrace": {
+   "n_bug": 51,
+   "n_fa": 51,
+   "bug_recognized_pct": 86.3,
+   "false_alarm_recognized_pct": 17.6,
+   "balanced_acc_pct": 52.0,
+   "unparsed": 0
+  },
+  "trace": {
+   "n_bug": 51,
+   "n_fa": 51,
+   "bug_recognized_pct": 88.2,
+   "false_alarm_recognized_pct": 19.6,
+   "balanced_acc_pct": 53.9,
+   "unparsed": 0
+  },
+  "trace_vs_plain": {
+   "a_only_correct": 8,
+   "b_only_correct": 3,
+   "p": 0.227
+  },
+  "trace_vs_plain_BUG": {
+   "a_only_correct": 2,
+   "b_only_correct": 3
+  },
+  "trace_vs_plain_TEST_WRONG": {
+   "a_only_correct": 6,
+   "b_only_correct": 0
+  },
+  "notrace_vs_plain": {
+   "a_only_correct": 7,
+   "b_only_correct": 4,
+   "p": 0.549
+  },
+  "notrace_vs_plain_BUG": {
+   "a_only_correct": 1,
+   "b_only_correct": 3
+  },
+  "notrace_vs_plain_TEST_WRONG": {
+   "a_only_correct": 6,
+   "b_only_correct": 1
+  },
+  "trace_vs_notrace": {
+   "a_only_correct": 4,
+   "b_only_correct": 2,
+   "p": 0.688
+  },
+  "trace_vs_notrace_BUG": {
+   "a_only_correct": 2,
+   "b_only_correct": 1
+  },
+  "trace_vs_notrace_TEST_WRONG": {
+   "a_only_correct": 2,
+   "b_only_correct": 1
+  }
+ }
+}

@@ -1,0 +1,314 @@
+\documentclass[conference,10pt]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,shapes.misc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cite}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,columns=fullflexible,frame=single,framerule=0.3pt,xleftmargin=2pt,xrightmargin=2pt}
+\definecolor{kimi}{HTML}{257DE0}
+\definecolor{terra}{HTML}{F47230}
+\definecolor{human}{HTML}{666666}
+\newcommand{\RQ}[1]{\textbf{RQ#1}}
+\newcommand{\defn}[1]{\emph{#1}}
+\input{numbers}
+\input{rq3numbers}
+
+\begin{document}
+\title{Does the Agent's Trace Help a Separate Tester Catch the Agent's Bugs?\\
+\large An Empirical Study of Trace-Conditioned Test Generation}
+\author{\IEEEauthorblockN{Amogh Shetty (avs97) \quad Ishaan Shah (ics35)}
+\IEEEauthorblockA{CS 6158 Software Testing}}
+\maketitle
+
+\begin{abstract}
+Coding agents now write patches for real GitHub issues, and every run leaves a \emph{trace}: the agent's
+commands, edits, tool outputs and notes. We ask whether a separate large language model (LLM) tester writes
+better tests for an agent's patch when it can read that trace. We build a benchmark of \NTasks{} real Python
+tasks from SWE-rebench, each with one wrong and one correct patch by the same agent and their published
+OpenHands traces. Two testers (Kimi-K3.1-Pro and gpt-5.6-terra) write pytest files under six conditions that
+add, one layer at a time, repository context, three views of the agent's own trace, and a control that shows a
+trace from a different task. A test \emph{catches} a wrong patch when it fails on the patch and passes on the
+human fix. With the trace, Kimi catches \KimiCfivePct\% of wrong patches against \KimiCtwoPct\% with repository
+context alone, and Terra catches \TerraCfivePct\% against \TerraXPct\% with a mismatched trace (paired exact test,
+$p=\TerraCfiveXp$). False alarms do not rise. Mutation analysis on the lines of the human fix
+(\NMutants{} mutants, \NFiles{} test files) ranks the raw trace first for both testers and clearly above a mismatched trace (Kimi
+\KimiMutCfive\% against \KimiMutX\% of killable mutants), though only a few points above no trace; files with
+higher mutation scores are more likely to catch the agent's real bug. To address what happens once the trace is gone, we
+compare three ways of writing the tester's trace-derived assumptions into the test file. Without being asked, testers keep nothing of the trace in the test. Asking for
+written assumptions costs about \DocCompExtra\% more output and leaves catch rates within run-to-run noise, but
+neither generation-time nor post-hoc assumption notes helped an LLM reader tell real bugs from wrong tests. We
+release a provenance-sidecar format that keeps the link from each test to its evidence without storing the
+trace.
+\end{abstract}
+
+\section{Introduction}
+LLM-based coding agents such as OpenHands~\cite{wang2025openhands} resolve a sizeable share of real GitHub
+issues~\cite{jimenez2024swebench,badertdinov2025swerebench}. Their patches still need to be checked, and the
+tests that benchmarks use to decide whether a patch is correct are known to let wrong patches
+through~\cite{aleithan2024sweplus,utboost2025}. A natural safeguard is a second, independent model that writes
+tests for the patch before it is merged. This is the setting of issue-reproduction benchmarks such as
+SWT-bench~\cite{mundler2024swtbench}, where the tester sees the issue and the code.
+
+An agent's run produces more than a patch. It also leaves a \defn{trace} (also called a trajectory): the
+sequence of the agent's messages, tool calls, commands and their outputs. The trace shows what the agent
+believed the issue asked for, what it checked, what it left unchecked and which alternatives it rejected. A
+human reviewer who reads a colleague's notes can aim tests at exactly those weak spots. We ask whether an LLM
+tester can do the same. The question has two sides. The trace may point the tester at the agent's unchecked
+assumptions. It may also persuade the tester that the agent's reading is right, so that the tests lock in the
+agent's mistake. Work on monitoring reasoning models finds both effects~\cite{arnav2025cot,baker2025monitoring}.
+
+This paper reports a controlled study of that question. Its contributions are:
+\begin{itemize}
+\item A benchmark of \NTasks{} SWE-rebench tasks, each with a wrong and a correct patch from the same agent, the
+agent's full trace for each, the human fix, hidden human tests and a cleaned, network-free sandbox
+(Section~\ref{sec:method}).
+\item A comparison of six context conditions with two testers on about \NRuns{} graded runs, including a
+mismatched-trace control that separates the trace's content from its length (\RQ{1}, \RQ{2}).
+\item A mutation analysis of every generated test file on the code of the human fix, which measures how well
+the tests pin down the intended behaviour beyond the one fault the agent happened to make (\RQ{3}).
+\item An attribution of trace-only catches to the part of the trace they came from (\RQ{4}).
+\item A study of how the knowledge the tester takes from the trace can be kept in the test once the trace is
+gone, with two implementations and a reader experiment (\RQ{5}).
+\end{itemize}
+
+\section{Background and Definitions}\label{sec:background}
+We define each term as it is used in the rest of the paper.
+
+\textbf{Task.} A GitHub issue in an open-source Python repository, together with the repository at the commit
+before the fix (the \defn{base commit}), the merged human fix (the \defn{gold patch}, $P_g$) and the tests the
+human fix added or changed (the \defn{hidden tests}). The hidden tests are split into FAIL\_TO\_PASS tests, which
+fail before the fix and pass after it, and PASS\_TO\_PASS tests, which pass both times. We take tasks from
+SWE-rebench~\cite{badertdinov2025swerebench}, which ships a Docker image for each task.
+
+\textbf{Coding agent and trace.} The \defn{producer} is the agent that wrote the patch: Qwen3-Coder-480B in the
+OpenHands scaffold~\cite{wang2025openhands}, whose runs Nebius published~\cite{nebius2025trajectories}. Its
+\defn{trace} is the full message log of one run: the agent's reasoning text, each tool call (shell commands, file
+views and edits) and each tool output. This is an \emph{agent} trace, not a runtime execution trace of the
+program. The \defn{agent patch} ($P_a$) is the diff the run ended with.
+
+\textbf{Resolved label.} SWE-rebench marks an agent patch \defn{resolved} if all hidden tests pass on it. We call a
+resolved patch \defn{correct} and an unresolved one \defn{wrong}, and we check both labels ourselves
+(Section~\ref{sec:sandbox}).
+
+\textbf{Tester and condition.} The \defn{tester} is a second LLM that writes one pytest file for an agent patch. A
+\defn{condition} fixes what the tester is shown (Table~\ref{tab:conditions}).
+
+\textbf{Three-version grading.} Every generated test is run on three versions of the code: the base commit
+($P_0$), the agent patch ($P_a$) and the gold patch ($P_g$). A test \defn{flags} the patch if it fails on $P_a$ and
+passes on $P_g$. A flag on a wrong patch is a \defn{catch}; a flag on a correct patch is a \defn{false alarm}. A
+test is \defn{locked in} if it passes on $P_a$ and fails on $P_g$: it encodes the agent's behaviour where it
+differs from the human fix. A test is \defn{broken} if it fails on both. The \defn{catch rate} of a condition is the
+share of wrong patches with at least one flagging test; the \defn{false-alarm rate} is the share of correct patches
+with one. We grade against $P_g$ rather than against the tester's own expectations because a tester that repairs
+its tests until they pass on $P_a$ would otherwise be rewarded for encoding the agent's bugs.
+
+\textbf{Mutation testing.} A \defn{mutant} is a copy of the program with one small syntactic change made by a
+\defn{mutation operator}, for example replacing \texttt{<} with \texttt{<=}~\cite{demillo1978hints,jia2011mutation}. A
+test suite \defn{kills} a mutant if at least one of its tests that passes on the original program fails, errors
+or times out on the mutant. An \defn{equivalent mutant} behaves exactly like the original and can never be killed.
+The \defn{mutation score} is the share of non-equivalent mutants a suite kills. Mutation score is a standard
+measure of test-suite strength, and mutant detection correlates with real-fault detection beyond what coverage
+explains~\cite{just2014mutants,papadakis2018subsuming}. \defn{Trivial Compiler Equivalence} (TCE) discards mutants
+whose compiled code is identical to the original or to another mutant~\cite{papadakis2015tce}. We call a mutant
+\defn{killable} if at least one test in our pool (any generated file or the hidden tests) kills it.
+
+\textbf{Paired tests.} Conditions are compared on the same tasks. For binary outcomes (caught or not) we use the
+exact McNemar test~\cite{mcnemar1947}, which looks only at tasks where the two conditions disagree; for
+continuous outcomes (mutation score) we use the Wilcoxon signed-rank test~\cite{wilcoxon1945} and a bootstrap
+95\% confidence interval of the mean paired difference.
+
+\section{Research Questions}\label{sec:rqs}
+\begin{description}
+\item[\RQ{1}] \emph{Effectiveness.} Does showing the tester the agent's trace raise the rate at which its tests
+catch wrong patches, and at what cost in false alarms and locked-in tests?
+\item[\RQ{2}] \emph{Content or length.} Does any gain come from the trace of \emph{this} run, or would any long
+agent log of similar length do as well? (Mismatched control X.)
+\item[\RQ{3}] \emph{Test adequacy.} Do trace-conditioned test files kill more mutants of the human fix, and does a
+file's mutation score go with whether it caught the agent's real bug?
+\item[\RQ{4}] \emph{Source.} When a test catches a bug only with the trace, which part of the trace did it come
+from?
+\item[\RQ{5}] \emph{Retention.} After generation the trace is usually discarded. Can the assumptions the tester
+took from it be written into the test file, does asking for this change the tests' effectiveness, and do the
+written assumptions help a later reader judge a failing test?
+\end{description}
+
+\section{Method}\label{sec:method}
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[node distance=4mm and 5mm, every node/.style={font=\footnotesize},
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=11mm, text width=27mm, fill=white},
+  arr/.style={-{Stealth[length=2mm]}, thick}]
+\node[box] (task) {\textbf{Task}\\issue, base commit,\\gold patch, hidden tests};
+\node[box, right=of task] (agent) {\textbf{Two agent runs}\\wrong + correct patch,\\each with its trace};
+\node[box, right=of agent, text width=33mm] (tester) {\textbf{Tester (C1--C5, X)}\\one pytest file, up to 3\\rounds of run feedback};
+\node[box, right=of tester] (grade) {\textbf{Grade on $P_0$, $P_a$, $P_g$}\\catch / false alarm /\\locked in};
+\node[box, right=of grade] (mut) {\textbf{Mutation analysis}\\mutants of $P_g$'s\\added lines};
+\draw[arr] (task) -- (agent); \draw[arr] (agent) -- (tester); \draw[arr] (tester) -- (grade); \draw[arr] (grade) -- (mut);
+\node[below=3mm of tester, text width=60mm, align=center, font=\scriptsize\itshape] {only the tester's context changes between conditions; the tester never sees $P_g$ or the hidden tests};
+\end{tikzpicture}
+\caption{One task through the pipeline. Sandboxes are cleaned of future git history and run with the network off.}
+\label{fig:pipeline}
+\end{figure*}
+
+Figure~\ref{fig:pipeline} shows the pipeline. Each choice is justified where it is introduced.
+
+\subsection{Data and task selection}\label{sec:data}
+We join the Nebius OpenHands trajectories (67{,}074 runs on 6{,}306 tasks) with the SWE-rebench task table on
+the task id. We keep tasks that have at least one resolved and one unresolved run, a Docker image, at least one
+FAIL\_TO\_PASS test, a gold patch touching at most three files and agent patches editing at most three existing
+files, and traces of at most 400{,}000 characters. The size limits keep the prompt within the testers' context
+windows and keep tasks comparable. We drop any trace in which the agent read git history from after the task
+was created or downloaded the upstream repository, since such an agent may have seen the real fix (18 traces).
+From the remaining tasks we take every task created between September 2024 and April 2025 (94 ``new'' tasks,
+after the producer's likely training cutoff, which limits memorisation) and a random sample of 75 tasks created
+before June 2024 (``old''). For each task we pick one resolved and one unresolved run at random. This gives 169
+tasks and 338 traces; \NTasks{} of them pass all checks below (\NNew{} new, \NOld{} old, from \NRepos{}
+repositories). Pairing a wrong and a correct patch \emph{from the same task} lets us measure catches and false
+alarms on identical issues and code.
+
+\subsection{Sandbox}\label{sec:sandbox}
+SWE-rebench images contain the project's git history, which can include commits from after the task, including
+the fix itself. For each task we rebuild \texttt{/testbed/.git} with a single commit holding the base files, then
+search every file in the image for lines (30 or more characters) that the gold patch or hidden tests add and the
+base does not contain. Each tester run starts a fresh container from this cleaned image with the network off.
+Before generation we check that the hidden FAIL\_TO\_PASS tests fail on the base, that all hidden tests pass with
+the gold patch, and that both agent patches reproduce their resolved labels. Of the 169 tasks, 15 fail these
+checks and 6 have an agent patch that does not apply; we exclude them.
+
+\subsection{Conditions}
+\begin{table}[t]
+\caption{What the tester sees in each condition. Each condition adds to C2.}
+\label{tab:conditions}
+\centering\footnotesize
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}ll@{}}
+\toprule
+Condition & Context \\
+\midrule
+C1 Code only & issue, agent patch, changed files after the patch \\
+C2 Repo context & C1 + up to two existing test files for the\\& changed modules + start of the README \\
+C3 Trace summary & C2 + a summary of this run's trace \\
+C4 Structured trace & C2 + one line per agent action \\
+C5 Raw trace & C2 + the raw trace, cut to 60k characters \\
+X Mismatched & C2 + the raw trace of a different task's run \\
+\bottomrule
+\end{tabular}}
+\end{table}
+Table~\ref{tab:conditions} lists the conditions. They are cumulative: C3 to C5 and X all build on C2, so any
+trace effect is measured over a realistic baseline that already has the repository's own tests, rather than
+over a strawman. \textbf{C3} is a summary that the tester model itself writes once per trace from the first
+60k characters of the trace, under fixed headings (intent, changes, assumptions, edge cases considered, tests
+run and results, doubts). \textbf{C4} renders one line per agent action: the action, the first 160 characters of
+its output, whether the output looks like a failure, and whether the agent's text contains a doubt word
+(``maybe'', ``not sure'', \ldots). \textbf{C5} keeps every step after the task message, cuts each tool output to
+1{,}500 characters, and trims the whole to 60{,}000 characters (about 15k tokens) by keeping its start and end.
+The system prompt and the issue are left out of all trace views, because every condition already has the issue.
+\textbf{X} shows the C5 rendering of the run, from a different task, whose length is closest to this run's. X is
+the key control: if X helps as much as C5, the gain comes from extra text, not from this agent's trace.
+
+\subsection{Tester protocol}
+The tester is a single-shot model with a repair loop, not a tool-using agent. Its system prompt says that the
+patch may be wrong and that expectations should come from the issue, not from what the patched code does. It
+writes one pytest file. The file is run on the patched code in the sandbox, and the tester gets the failures and
+the line coverage of the patch's added lines, for up to three rounds in total. In every round it is told never to
+weaken an assertion to match the patch. All conditions get the same instructions, rounds and feedback, so the
+only variable is the context. We use a fixed loop rather than a free agent so that differences in exploration do
+not confound the effect of the context.
+
+\subsection{Mutation analysis}\label{sec:mut}
+Catching the agent's wrong patch measures a test file against \emph{one} real fault per task. Mutation analysis
+measures it against many small faults in the same code, and so asks whether a file pins down the intended
+behaviour of the fix in general. We design it as follows.
+
+\emph{Program under test.} The gold patch applied to the base commit, inside the task's image with the network
+off. $P_g$ is the reference behaviour that grading already uses.
+
+\emph{Where mutants go.} Only the lines the gold patch adds (for a pure deletion, the line after it) in non-test
+\texttt{.py} files. This is diff-based mutation as used at Google~\cite{petrovic2018google,petrovic2021practical}:
+the tests are about this change, and mutants elsewhere would mostly measure the repository's untouched code.
+
+\emph{Operators.} Arithmetic (AOR), relational (ROR) and logical-connector (COR) replacement, branch-condition
+negation (NEG), unary-operator deletion (UOD), constant replacement (CRP: integers $n\to n{+}1$, $0\leftrightarrow1$,
+booleans, strings), return-value replacement (RVR, to \texttt{None}), statement deletion (SDL), augmented-assignment
+replacement (ASR), break/continue swap (BCR), membership and identity flips (MEM) and keyword-argument removal
+(ARG). This covers Offutt et al.'s sufficient set~\cite{offutt1996sufficient} except absolute-value insertion, plus
+the operators the Python tool mutmut uses most.
+
+\emph{Tool.} We wrote a small mutator rather than using mutmut or cosmic-ray. The task images span Python 3.6
+to 3.12 with pinned dependencies, and both tools need their own installation and per-project configuration
+inside each image. Our mutator parses the file on the host, places each one-token edit by AST position and copies
+the mutated file into the container, so the rest of the file stays byte-identical and runs on the image's own
+Python. Stale bytecode is removed before each run.
+
+\emph{Equivalent mutants.} We drop mutants that TCE finds equivalent or duplicate (identical bytecode, ignoring
+line positions). We report scores over \emph{killable} mutants, so mutants no test in the pool can kill do not
+lower every score equally, and we inspect a sample of never-killed mutants by hand.
+
+\emph{Which tests count.} For each file, only tests that pass on unmutated $P_g$ in two consecutive runs; a test
+that fails on $P_g$ would kill every mutant for free, and the double run removes flaky tests. A file kills a
+mutant if any counted test fails, errors, disappears (an import-time crash) or exceeds four times the baseline
+time plus 20\,s. A file with no counted tests scores zero.
+
+\emph{Reference suite.} The hidden human tests are run on the same mutants, giving a human reference point.
+
+\emph{Checks.} (a) For every file, the set of tests passing on unmutated $P_g$ must equal the set recorded when
+the file was graded. (b) A ``revert'' pseudo-mutant, which puts the base version of every edited file back, must
+make the hidden FAIL\_TO\_PASS tests fail. This shows that the file we mutate is the one the tests import, and not a
+shadowing installed copy.
+
+\emph{Cap.} At most 80 mutants per task, sampled with a fixed seed. The median gold patch adds 8.5 lines, so the
+cap rarely binds.
+
+\subsection{Keeping trace knowledge in the test}\label{sec:doc}
+\RQ{5} asks what happens to the trace's information after generation. We test three implementations:
+\begin{enumerate}
+\item \textbf{Generation-time documentation (C5D).} The C5 prompt plus an instruction to begin the file with a
+\texttt{Generator assumptions:} block and to give every test a docstring; where a test was prompted by something in
+the trace, the docstring gets an \texttt{Assumption:} line stating the fact in plain words. We run C5 and C5D with
+Terra on \NDocTasks{} randomly chosen tasks (both patches). The C5 rerun is a fresh sample under the original
+protocol, so the C5D-vs-C5 difference can be compared with run-to-run noise.
+\item \textbf{Post-hoc annotation.} An annotator model (Terra) receives an existing test file, the issue, the patch
+and, in one arm, the same trace view the tester saw (\emph{trace} arm) or no trace (\emph{no-trace} arm). It may add
+only comments and docstrings; we reject any output whose syntax tree, with docstrings removed, differs from the
+original's. The annotator is not told which tests failed.
+\item \textbf{Reader triage.} For a balanced sample of flagged files (all \NFAfiles{} C4/C5 false alarms from both
+testers and \NFAfiles{} randomly drawn C4/C5 catches), a reader model with no trace sees the issue, the patch, the
+test file and the names of the tests that fail on the patch, and decides whether the failure shows a bug in the
+patch or a wrong test. Each file is read in three forms: plain, no-trace annotated and trace annotated.
+\end{enumerate}
+
+\section{Experimental Setup}
+\textbf{Testers.} Kimi-K3.1-Pro (open-weight; high reasoning effort; output cap 65{,}536 tokens) and gpt-5.6-terra
+(default reasoning effort; same cap), both served through Azure. One seed per condition.
+\textbf{Scale.} Kimi ran on all \NTasks{} tasks and Terra on \NTerraTasks{} (Terra's run stopped early on the
+rest), giving \NRuns{} graded runs. \textbf{Compute.} Generation ran on a Perlmutter CPU node with up to 32
+parallel shards; mutation analysis and the \RQ{5} experiments ran in a 4-core cloud container with Docker.
+Mutation analysis re-runs existing tests only and needs no model calls.
+
+\section{Results}\label{sec:results}
+\input{results}
+
+\section{Discussion}\label{sec:discussion}
+\input{discussion}
+
+\section{Threats to Validity}\label{sec:threats}
+\input{threats}
+
+\section{Related Work}\label{sec:related}
+\input{related}
+
+\section{Conclusion}
+\input{conclusion}
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+\end{document}

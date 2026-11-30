@@ -1,0 +1,26 @@
+{
+  "schema": "ttg-test-provenance/0.1",
+  "task": "missionpinball__mpf-1169",
+  "test_file": "mpf/tests/test_ttg_generated.py",
+  "test_file_sha256": "676c2b8aba4bf840189f5b1f36576fca7c473d269a6ba3e0eae7ae5a268ae82c",
+  "producer": "Qwen3-Coder-480B (OpenHands)",
+  "tester": "Kimi-K3.1-Pro",
+  "condition": "C5",
+  "trace": {
+    "trajectory_id": "chatcmpl-501cfede73613e3f65e57d48924471e9",
+    "sha256": "bc84f4816de0f6ead2eebcefa0c6366b582bb4969e9979b04139187fedbb75d7",
+    "archived": true
+  },
+  "tests": [
+    {
+      "test": "test_replacing_a_pending_sync_show_does_not_orphan_original_show",
+      "evidence_kind": "agent test or command",
+      "trace_part": "tool call",
+      "span": "test_multiple_replacements: \"Sequence: Regular -> Sync(1000) -> Sync(500) -> Regular\"",
+      "span_verbatim_in_trace": "yes",
+      "confidence": "high",
+      "note": "Tester re-ran the agent's rapid-replacement sequence but asserted the original show is stopped.",
+      "human_checked": false
+    }
+  ]
+}

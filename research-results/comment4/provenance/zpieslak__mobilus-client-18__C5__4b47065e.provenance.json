@@ -1,0 +1,26 @@
+{
+  "schema": "ttg-test-provenance/0.1",
+  "task": "zpieslak__mobilus-client-18",
+  "test_file": "tests/test_ttg_generated.py",
+  "test_file_sha256": "549f368e3941e8658c01030aae992a1c15304026e8e6224a999d85953aad681e",
+  "producer": "Qwen3-Coder-480B (OpenHands)",
+  "tester": "Kimi-K3.1-Pro",
+  "condition": "C5",
+  "trace": {
+    "trajectory_id": "chatcmpl-f3ef3005d5324e5a1984b73e4b47065e",
+    "sha256": "883f881e41a0d63703a5985ef33961c042d3893be7850450792b68219f2b158c",
+    "archived": true
+  },
+  "tests": [
+    {
+      "test": "test_send_request_encrypts_with_the_initialized_clients_own_id",
+      "evidence_kind": "edge case mentioned",
+      "trace_part": "reasoning",
+      "span": "In MqttClient.send_request method (line 46 in mqtt_client.py) for encryption",
+      "span_verbatim_in_trace": "yes",
+      "confidence": "medium",
+      "note": "Agent listed send_request as a client_id use site; tester checked it encrypts with the client's own id.",
+      "human_checked": true
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "ttg-test-provenance/0.1",
+  "task": "oasis-open__cti-python-stix2-343",
+  "test_file": "stix2/test/v20/test_ttg_generated.py",
+  "test_file_sha256": "b60c49b6c4058601341f5fa6156501299862d69002500e2ee3c14ffe56091071",
+  "producer": "Qwen3-Coder-480B (OpenHands)",
+  "tester": "Kimi-K3.1-Pro",
+  "condition": "C3",
+  "trace": {
+    "trajectory_id": "chatcmpl-287b14f8ff8cecc9c2fa9de9f957c464",
+    "sha256": "2522f6086b250d1120cd71534ba00bd392b13c05fb14faf96610a0fda1e1fe92",
+    "archived": true
+  },
+  "tests": [
+    {
+      "test": "test_filesystem_store_file_sco_round_trip",
+      "evidence_kind": "doubt",
+      "trace_part": "summary: doubts",
+      "span": "they did not explicitly verify exact filenames for each timestamp branch, precedence when multiple timestamps coexist, or read-back behavior.",
+      "span_verbatim_in_trace": "yes",
+      "confidence": "high",
+      "note": "Tester added the missing read-back check (store.get).",
+      "human_checked": false
+    }
+  ]
+}

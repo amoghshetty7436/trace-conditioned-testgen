@@ -1,0 +1,26 @@
+{
+  "schema": "ttg-test-provenance/0.1",
+  "task": "tobymao__sqlglot-3272",
+  "test_file": "tests/dialects/test_ttg_generated.py",
+  "test_file_sha256": "46ba5e8601f7589695833a8adba1606f410b68c1b966a9adec20d8580094638b",
+  "producer": "Qwen3-Coder-480B (OpenHands)",
+  "tester": "Kimi-K3.1-Pro",
+  "condition": "C4",
+  "trace": {
+    "trajectory_id": "chatcmpl-f503253670a70d48269e3f022d3fe058",
+    "sha256": "f0270ebdc84da578517f1f04611412e3c2ce6e829d9582fd07b99514d109f56c",
+    "archived": true
+  },
+  "tests": [
+    {
+      "test": "test_mysql_unique_constraint_backward_compatibility[CREATE",
+      "evidence_kind": "agent test or command",
+      "trace_part": "tool output",
+      "span": "UNIQUE KEY with DESC FAIL: Unexpected keyword: 'schema' for <class 'sqlglot.expressions.UniqueColumnConstraint'>",
+      "span_verbatim_in_trace": "yes",
+      "confidence": "high",
+      "note": "The agent's last check of its UNIQUE override failed; tester checked UNIQUE backward compatibility.",
+      "human_checked": true
+    }
+  ]
+}

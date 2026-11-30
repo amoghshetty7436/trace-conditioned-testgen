@@ -1,0 +1,26 @@
+{
+  "schema": "ttg-test-provenance/0.1",
+  "task": "tobymao__sqlglot-4148",
+  "test_file": "tests/dialects/test_ttg_generated.py",
+  "test_file_sha256": "e1e369612dd751c91e92503d2ec7a3142f31469cf516863a0e29550f0d579854",
+  "producer": "Qwen3-Coder-480B (OpenHands)",
+  "tester": "Kimi-K3.1-Pro",
+  "condition": "C4",
+  "trace": {
+    "trajectory_id": "chatcmpl-c203d7e2daa06ee547c9262bb536e4d3",
+    "sha256": "632a164d07332a109a78a1c45d3ae5340262f21800031ffc29d3a351fd46f48d",
+    "archived": true
+  },
+  "tests": [
+    {
+      "test": "test_bigquery_range_type_as_struct_field",
+      "evidence_kind": "agent test or command",
+      "trace_part": "tool call",
+      "span": "grep -n -A 5 -B 5 \"STRUCT_DELIMITER\" sqlglot/dialects/bigquery.py [FAILED]",
+      "span_verbatim_in_trace": "yes",
+      "confidence": "low",
+      "note": "Agent looked for struct handling and the grep failed; tester put RANGE in a struct field. Also caught with X.",
+      "human_checked": true
+    }
+  ]
+}

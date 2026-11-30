@@ -1,0 +1,87 @@
+{
+  "model": [
+    "gpt-5.6-terra"
+  ],
+  "by_condition": {
+    "C5": {
+      "runs": 80,
+      "attempted_runs": 80,
+      "grade_errors": 0,
+      "bug_caught_rate": 0.45,
+      "false_alarm_rate": 0.025,
+      "no_test_file": 0,
+      "mean_tests": 4.64,
+      "mean_broken": 0.66,
+      "differential_rate": 0.787,
+      "mean_coverage": 0.49,
+      "mean_prompt_tokens": 68711
+    },
+    "C5D": {
+      "runs": 80,
+      "attempted_runs": 80,
+      "grade_errors": 0,
+      "bug_caught_rate": 0.4,
+      "false_alarm_rate": 0.0,
+      "no_test_file": 0,
+      "mean_tests": 4.49,
+      "mean_broken": 0.54,
+      "differential_rate": 0.825,
+      "mean_coverage": 0.496,
+      "mean_prompt_tokens": 66344
+    }
+  },
+  "by_condition_and_period": {
+    "C5 new": {
+      "runs": 48,
+      "attempted_runs": 48,
+      "grade_errors": 0,
+      "bug_caught_rate": 0.583,
+      "false_alarm_rate": 0.0,
+      "no_test_file": 0,
+      "mean_tests": 5.15,
+      "mean_broken": 0.75,
+      "differential_rate": 0.708,
+      "mean_coverage": 0.441,
+      "mean_prompt_tokens": 69142
+    },
+    "C5 old": {
+      "runs": 32,
+      "attempted_runs": 32,
+      "grade_errors": 0,
+      "bug_caught_rate": 0.25,
+      "false_alarm_rate": 0.062,
+      "no_test_file": 0,
+      "mean_tests": 3.88,
+      "mean_broken": 0.53,
+      "differential_rate": 0.906,
+      "mean_coverage": 0.575,
+      "mean_prompt_tokens": 68064
+    },
+    "C5D new": {
+      "runs": 48,
+      "attempted_runs": 48,
+      "grade_errors": 0,
+      "bug_caught_rate": 0.5,
+      "false_alarm_rate": 0.0,
+      "no_test_file": 0,
+      "mean_tests": 4.79,
+      "mean_broken": 0.54,
+      "differential_rate": 0.75,
+      "mean_coverage": 0.45,
+      "mean_prompt_tokens": 68496
+    },
+    "C5D old": {
+      "runs": 32,
+      "attempted_runs": 32,
+      "grade_errors": 0,
+      "bug_caught_rate": 0.25,
+      "false_alarm_rate": 0.0,
+      "no_test_file": 0,
+      "mean_tests": 4.03,
+      "mean_broken": 0.53,
+      "differential_rate": 0.938,
+      "mean_coverage": 0.581,
+      "mean_prompt_tokens": 63116
+    }
+  }
+}

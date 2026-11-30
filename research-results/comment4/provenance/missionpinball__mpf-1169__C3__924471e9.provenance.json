@@ -1,0 +1,26 @@
+{
+  "schema": "ttg-test-provenance/0.1",
+  "task": "missionpinball__mpf-1169",
+  "test_file": "mpf/tests/test_ttg_generated.py",
+  "test_file_sha256": "d7bb308cb8a9cfcc4b1d9cca4bf42c66ae3d3a4d9b3f2b30d08c2aac3c954d5b",
+  "producer": "Qwen3-Coder-480B (OpenHands)",
+  "tester": "Kimi-K3.1-Pro",
+  "condition": "C3",
+  "trace": {
+    "trajectory_id": "chatcmpl-501cfede73613e3f65e57d48924471e9",
+    "sha256": "bc84f4816de0f6ead2eebcefa0c6366b582bb4969e9979b04139187fedbb75d7",
+    "archived": true
+  },
+  "tests": [
+    {
+      "test": "test_repeated_sync_replacements_do_not_leave_original_show_running",
+      "evidence_kind": "doubt",
+      "trace_part": "summary: doubts",
+      "span": "cancellation before startup, and other interruption scenarios were not tested",
+      "span_verbatim_in_trace": "yes",
+      "confidence": "high",
+      "note": "Tester replaced a still-pending sync show, the untested cancellation case.",
+      "human_checked": true
+    }
+  ]
+}

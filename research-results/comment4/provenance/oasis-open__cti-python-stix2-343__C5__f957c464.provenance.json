@@ -1,0 +1,26 @@
+{
+  "schema": "ttg-test-provenance/0.1",
+  "task": "oasis-open__cti-python-stix2-343",
+  "test_file": "stix2/test/v20/test_ttg_generated.py",
+  "test_file_sha256": "60c494fa3235e4dfadd948dce880fa0b1e6894f4fb0b0a2c0291d094c887dc05",
+  "producer": "Qwen3-Coder-480B (OpenHands)",
+  "tester": "Kimi-K3.1-Pro",
+  "condition": "C5",
+  "trace": {
+    "trajectory_id": "chatcmpl-287b14f8ff8cecc9c2fa9de9f957c464",
+    "sha256": "2522f6086b250d1120cd71534ba00bd392b13c05fb14faf96610a0fda1e1fe92",
+    "archived": true
+  },
+  "tests": [
+    {
+      "test": "test_filesystem_store_can_retrieve_added_sco",
+      "evidence_kind": "no trace link",
+      "trace_part": "none",
+      "span": "(trace only shows write checks, e.g. \"JSON file created: ...json\"; no read-back mentioned)",
+      "span_verbatim_in_trace": "n/a",
+      "confidence": "medium",
+      "note": "Read-back test; nothing in the raw trace points at retrieval. Also caught with a mismatched trace (X).",
+      "human_checked": true
+    }
+  ]
+}

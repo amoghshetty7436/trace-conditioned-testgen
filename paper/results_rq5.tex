@@ -1,0 +1,90 @@
+\subsection{RQ5: Can the trace's lessons be kept in the test?}
+\textbf{The current tests do not keep them.} Of the \NAllFiles{} generated files in the main study, at most 2.2\% in any
+condition have a comment or docstring that mentions the agent, a trace or an assumption, and the rate is no
+higher with the trace than without it. Terra
+gives 39 to 51\% of its tests a docstring and Kimi 24 to 33\%, but these restate what the test does, not why.
+A test that was written because the agent never checked a default factory looks, once committed, exactly like
+any other test.
+
+\begin{table}[t]
+\caption{Generation-time documentation (Terra, \NDocTasks{} tasks $\times$ 2 patches). C5 orig.\ is the main-study
+run; C5 rerun is a fresh run under the same protocol.}
+\label{tab:doc}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+& C5 orig. & C5 rerun & C5D \\
+\midrule
+Wrong patches caught (of 40) & \DocCaughtOrig & \DocCaughtRerun & \DocCaughtD \\
+False alarms (of 40) & \DocFAOrig & \DocFARerun & \DocFAD \\
+Wrong-patch runs with locked-in test & \DocLockedOrig & \DocLockedRerun & \DocLockedD \\
+Tests per file & \DocTestsOrig & \DocTestsRerun & \DocTestsD \\
+Tests with a docstring (\%) & \DocDocOrig & \DocDocRerun & \DocDocD \\
+Tests with an \texttt{Assumption:} line (\%) & 0.0 & 0.0 & \DocAssumD \\
+Files with an assumptions header (\%) & 0.0 & 0.0 & \DocHeaderD \\
+Completion tokens per run & \DocCompOrig & \DocCompRerun & \DocCompD \\
+\DocMutRow
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Asking for documentation at generation time is nearly free.} Table~\ref{tab:doc} compares C5D with the
+original C5 run and a fresh C5 rerun on the same \NDocTasks{} tasks. Every C5D file starts with an assumptions
+header (\DocHeaderItems{} items on average), every test has a docstring, and \DocAssumD\% of tests carry an
+\texttt{Assumption:} line. None of them mentions ``the agent'' or ``the log'': the tester restates the trace's
+lesson as a fact about intended behaviour, as instructed. Catches change from \DocCaughtRerun{} (rerun) to
+\DocCaughtD{} (C5D), a difference of the same size as between the two plain C5 runs (\DocCaughtOrig{} and
+\DocCaughtRerun{}; they disagree on 5 tasks). Mutation scores do not drop either (\DocMutDiff{} points for C5D over the rerun on \DocMutTasks{} tasks with
+mutants, $p=\DocMutP$). The cost is about \DocCompExtra\% more output tokens. A typical
+assumption line, from a test that caught a wrong patch in jc-593:
+\begin{lstlisting}
+"""Check bare GNU df suffixes are binary and equal their
+explicit IEC forms. [...]
+Assumption: M and G are representative higher-order
+suffixes meant by the issue's phrase "and similar suffixes".
+"""
+\end{lstlisting}
+
+\textbf{Post-hoc annotation preserves the code.} The annotator documented all 102 sampled files in both arms
+without changing a single test (101 and 102 on the first attempt, checked by comparing syntax trees). With the
+trace, half of the annotated files cite the agent's behaviour (``the agent only handled bare-name callees''),
+against 3\% without it; both arms state an assumption for every test.
+
+\textbf{Written assumptions did not help a reader triage failures.} Table~\ref{tab:triage} shows the reader
+experiment. The reader calls almost every failing test a bug in the patch (86 to 90\% of catches, but also 80 to
+92\% of flags on ``correct'' patches). Annotations move the reader towards ``wrong test'' on a few files (with the trace annotation, 6 of the 51 correct-patch flags move to ``wrong test'' and none move back; with the no-trace annotation, 6 move and 1 moves back), and balanced
+accuracy against the benchmark's labels rises from 49.0\% to 53.9\%, which is not significant (8 against 3
+discordant files, $p=0.23$). Because most correct-patch flags are real bugs (Section~\ref{sec:results}), the shift
+is not clearly an improvement. In add-trailing-comma-20, a real bug confirmed by hand, the trace annotation
+spelled out that the test assumes subscripted and factory-result callees are in scope, and the reader then judged
+the test to over-reach. Making an assumption explicit makes it contestable, in both directions.
+
+\begin{table}[t]
+\caption{Reader triage of 102 flagged files (51 on wrong, 51 on ``correct'' patches). Percent of files the reader
+judged as the benchmark label says.}
+\label{tab:triage}
+\centering\footnotesize
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lrrr@{}}
+\toprule
+Test file shown & Catches & ``False alarms'' & Balanced \\
+& judged bug & judged wrong test & accuracy \\
+\midrule
+Plain & 90.2 & 7.8 & 49.0 \\
+Annotated, no trace & 86.3 & 17.6 & 52.0 \\
+Annotated, with trace & 88.2 & 19.6 & 53.9 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{Provenance sidecar.} As a third, non-textual option we wrote a converter
+(\texttt{scripts/test\_provenance.py}) that turns our \RQ{4} attribution of the 29 tagged Kimi runs into
+\texttt{.provenance.json} sidecars: for each test, the kind of evidence, the trace span, whether it was
+hand-checked, the models and condition, and SHA-256 hashes of the test file and the trace. The sidecar lets an
+auditor recover \emph{why} a test exists without storing the 250k-character trace next to it.
+
+\textbf{Answer to RQ5.} Without being asked, testers keep nothing of the trace in the test. Asking them to write
+their assumptions down costs about \DocCompExtra\% more output, leaves catch and false-alarm rates within run-to-run
+noise, and produces self-contained statements. Those statements did not make an LLM reader better at telling real
+bugs from wrong tests, partly because the reader already calls most failures bugs and partly because stated
+assumptions invite disagreement.

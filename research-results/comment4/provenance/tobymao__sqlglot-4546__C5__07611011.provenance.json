@@ -1,0 +1,66 @@
+{
+  "schema": "ttg-test-provenance/0.1",
+  "task": "tobymao__sqlglot-4546",
+  "test_file": "tests/test_ttg_generated.py",
+  "test_file_sha256": "5ce8a2b64000d1a38b3df60536cc30f94951ad76a9406e8d1dc75d38e1c836ab",
+  "producer": "Qwen3-Coder-480B (OpenHands)",
+  "tester": "Kimi-K3.1-Pro",
+  "condition": "C5",
+  "trace": {
+    "trajectory_id": "chatcmpl-3218a034ea999e4f8f122a9f07611011",
+    "sha256": "bb683fc370c514cebd44569a48d44b42c65cbaf9ae688739480063734b284a69",
+    "archived": true
+  },
+  "tests": [
+    {
+      "test": "test_clickhouse_with_array_join_alias_from_issue",
+      "evidence_kind": "no trace link",
+      "trace_part": "none",
+      "span": "(issue example and variants)",
+      "span_verbatim_in_trace": "n/a",
+      "confidence": "high",
+      "note": "Same as C3: C1/C2 produced no test file.",
+      "human_checked": true
+    },
+    {
+      "test": "test_clickhouse_with_array_join_alias_variants[arrayJoin([(1,",
+      "evidence_kind": "no trace link",
+      "trace_part": "none",
+      "span": "(issue example and variants)",
+      "span_verbatim_in_trace": "n/a",
+      "confidence": "high",
+      "note": "Same as C3: C1/C2 produced no test file.",
+      "human_checked": false
+    },
+    {
+      "test": "test_clickhouse_with_array_join_alias_variants[arrayJoin([1,",
+      "evidence_kind": "no trace link",
+      "trace_part": "none",
+      "span": "(issue example and variants)",
+      "span_verbatim_in_trace": "n/a",
+      "confidence": "high",
+      "note": "Same as C3: C1/C2 produced no test file.",
+      "human_checked": false
+    },
+    {
+      "test": "test_clickhouse_with_array_join_alias_variants[arrayJoin([])-WITH",
+      "evidence_kind": "no trace link",
+      "trace_part": "none",
+      "span": "(issue example and variants)",
+      "span_verbatim_in_trace": "n/a",
+      "confidence": "high",
+      "note": "Same as C3: C1/C2 produced no test file.",
+      "human_checked": false
+    },
+    {
+      "test": "test_clickhouse_with_array_join_among_multiple_scalar_bindings",
+      "evidence_kind": "no trace link",
+      "trace_part": "none",
+      "span": "(issue example and variants)",
+      "span_verbatim_in_trace": "n/a",
+      "confidence": "high",
+      "note": "Same as C3: C1/C2 produced no test file.",
+      "human_checked": false
+    }
+  ]
+}

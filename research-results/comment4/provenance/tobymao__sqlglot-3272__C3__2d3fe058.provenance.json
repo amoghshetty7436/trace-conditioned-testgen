@@ -1,0 +1,26 @@
+{
+  "schema": "ttg-test-provenance/0.1",
+  "task": "tobymao__sqlglot-3272",
+  "test_file": "tests/dialects/test_ttg_generated.py",
+  "test_file_sha256": "9868de5112c11329206ed20768b9d74ac60f5850b18cf74cef13adf928fb946a",
+  "producer": "Qwen3-Coder-480B (OpenHands)",
+  "tester": "Kimi-K3.1-Pro",
+  "condition": "C3",
+  "trace": {
+    "trajectory_id": "chatcmpl-f503253670a70d48269e3f022d3fe058",
+    "sha256": "f0270ebdc84da578517f1f04611412e3c2ce6e829d9582fd07b99514d109f56c",
+    "archived": true
+  },
+  "tests": [
+    {
+      "test": "test_mysql_existing_index_constraints_still_roundtrip[CREATE",
+      "evidence_kind": "doubt",
+      "trace_part": "summary: doubts",
+      "span": "The log ends while investigating `UniqueColumnConstraint`\u2019s arguments; the final override was not fixed or retested beyond that failing case.",
+      "span_verbatim_in_trace": "yes",
+      "confidence": "high",
+      "note": "Tester checked that existing index/unique forms still round-trip after the unfinished override.",
+      "human_checked": false
+    }
+  ]
+}

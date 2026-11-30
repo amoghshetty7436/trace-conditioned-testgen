@@ -1,0 +1,26 @@
+{
+  "schema": "ttg-test-provenance/0.1",
+  "task": "Delgan__loguru-1239",
+  "test_file": "tests/test_ttg_generated.py",
+  "test_file_sha256": "cf5f86c0c6d3f4b2b846c267eeb86c7836ef83b21e27750173289aff40d376d0",
+  "producer": "Qwen3-Coder-480B (OpenHands)",
+  "tester": "Kimi-K3.1-Pro",
+  "condition": "C4",
+  "trace": {
+    "trajectory_id": "chatcmpl-a614a808d0e40c24c3ba4d33d228f03f",
+    "sha256": "28fb7a8ef55d2df371f25a64d5b01cf770a86dda3aff4e898a7468cf568baab5",
+    "archived": true
+  },
+  "tests": [
+    {
+      "test": "test_recursion_compaction_does_not_depend_on_diagnostic_values",
+      "evidence_kind": "agent test or command",
+      "trace_part": "tool call",
+      "span": "python -m pytest tests/test_exceptions_formatting.py -x --tb=short -k \"not diagnose\"",
+      "span_verbatim_in_trace": "yes",
+      "confidence": "medium",
+      "note": "The agent ran the formatting tests with diagnose excluded; tester tested exactly the diagnose=True path.",
+      "human_checked": true
+    }
+  ]
+}

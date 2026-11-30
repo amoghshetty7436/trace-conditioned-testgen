@@ -1,0 +1,71 @@
+\subsection{What the results mean}
+\textbf{The trace helps when the tester reads the evidence itself.} Across both measures the raw trace (C5)
+is the most useful view: it gives Kimi the most catches and both testers the highest mutation scores. The two
+condensed views are weaker. The summary (C3) helps Kimi catch bugs about as much as the raw trace but raises
+mutation scores less, and the structured view (C4) does neither reliably. A plausible
+reading, supported by \RQ{4}, is that what matters is small and specific (a quick check the agent ran and
+misread, an alternative it dropped), and a summary keeps the conclusion but loses the detail a test can be built
+on.
+
+\textbf{Content matters for one tester and length for the other.} For Terra the matching trace beats a trace from
+another task on catches, and the mismatched trace is worse than none. For Kimi the mismatched trace catches nearly
+as many bugs as the matching one, but its files kill fewer mutants (significantly, $p=\MutKimiCfiveXp$) and
+more of them do not run on the human fix.
+So a long log makes Kimi test more aggressively whatever it is about, and only the matching log turns that into
+tests of the right behaviour. A study with a single tester, or with catch rate as the only measure, would have
+drawn a different conclusion about why the trace helps.
+
+\textbf{The trace can also mislead.} Locked-in tests, which encode the agent's behaviour where it differs from the
+human fix, stay common in every condition, and Terra writes them most often with the raw trace. A tester that
+reads the agent's reasoning can adopt it. This is the cost side of the trace, and it is why we treat the tester's
+written assumptions (\RQ{5}) as something a reviewer should be able to check.
+
+\textbf{Benchmark labels undercount bugs.} Most flags on ``correct'' patches point at behaviour the hidden tests do
+not exercise. Trace-conditioned testing therefore finds bugs that the benchmark's own grading misses, and a
+headline false-alarm rate computed against these labels overstates the cost.
+
+\subsection{Keeping trace knowledge after the trace is gone}\label{sec:keep}
+A test written with the trace encodes something the trace taught the tester: that the agent never checked a
+default factory, or chose an empty separator over a bare marker. Once the test is committed the trace is usually
+gone. Agent logs are large (median 250k characters in our data), they contain tool output that should not be
+stored, and most hosting platforms keep only the patch. A failing test then reaches a maintainer months later
+as an assertion without its reason. We see five ways to keep the reason, from closest to the code to furthest:
+\begin{enumerate}
+\item \textbf{Descriptive names and assertion messages.} The cheapest record, and the one tools already
+display. It names the behaviour but rarely the reason, and it does not fix Assertion
+Roulette~\cite{vandeursen2001smells}.
+\item \textbf{Docstrings with explicit assumptions.} A short statement of the expected behaviour, why it is
+expected, and an \texttt{Assumption:} line where the expectation goes beyond the issue. This is what C5D and the
+post-hoc annotator produce. It travels with the test through refactors and reviews.
+\item \textbf{Executable preconditions.} Where an assumption is about the environment or the input (``the
+default connection uses localhost''), it can be an \texttt{assert} or a \texttt{pytest.skip} guard at the top of the
+test, so a broken assumption fails loudly and separately from the behaviour under test.
+\item \textbf{A metadata sidecar.} A small structured record (for example JSON next to the test, or a git note on
+the commit) that maps each test to the evidence it came from: the trace span, its kind (agent's own check,
+unchecked assumption, doubt, edge case), the producer and tester models, and a hash of the trace. This is the
+test-side counterpart of the Agent Trace proposal for code~\cite{agenttrace2026}. It is machine-readable and can be
+dropped without touching the test, but it is easy to lose when files move.
+\item \textbf{Commit and pull-request text.} A summary of the assumptions in the commit message or the review
+thread. It is where reviewers look first, but it is detached from the test once the history is long.
+\end{enumerate}
+The first three live in the test and are the ones a later reader will see; the last two keep provenance that is
+useful for audits but not at the moment a test fails. Our experiments (\RQ{5}) test option 2 in two forms and implement option 4. Asking for assumptions at generation
+time (C5D) is the cheaper form: it costs about \DocCompExtra\% more output, it did not change catch or false-alarm
+rates beyond run-to-run noise, and it yields statements phrased as facts about intended behaviour rather than
+about an agent the reader will never see. Post-hoc annotation is the form that applies to tests already written;
+it kept every test unchanged, and with the trace it records where an expectation came from. Neither form made an
+LLM reader better at separating real bugs from wrong tests, so the value of a written assumption is in making the
+test reviewable, not in deciding the review. We did not test option 3; it fits only assumptions about the
+environment or inputs, which were rare among the trace-only catches of \RQ{4}.
+
+\subsection{Recommendations}
+\begin{itemize}
+\item Give a test-writing model the agent's raw trace, not a summary of it, when the budget allows; the raw trace
+was the best or tied-best condition for both testers on both measures.
+\item Evaluate trace-conditioned testers with a mismatched-trace control and with more than one measure; catch
+rate alone cannot tell a relevant trace from a long one.
+\item Ask the tester to write its assumptions into the docstrings. It is cheap and does not hurt catching, and
+it lets a reviewer see when a test rests on the agent's reading of the issue rather than the issue itself.
+\item Keep a provenance record (for example our sidecar format) when the trace itself cannot be kept, so an audit
+can still link a test to the evidence behind it.
+\end{itemize}

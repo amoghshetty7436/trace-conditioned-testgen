@@ -1,0 +1,36 @@
+{
+  "schema": "ttg-test-provenance/0.1",
+  "task": "benmoran56__esper-81",
+  "test_file": "tests/test_ttg_generated.py",
+  "test_file_sha256": "892cefb3a9444c683c466d3901a80ea425b30445069a3837c3c2e6354302c9ec",
+  "producer": "Qwen3-Coder-480B (OpenHands)",
+  "tester": "Kimi-K3.1-Pro",
+  "condition": "C4",
+  "trace": {
+    "trajectory_id": "chatcmpl-91083c35d6e786eab496e670b03ca2b1",
+    "sha256": "ff84fe006057656d65f0af6b2524b9044addc62f200d0eb68009755a168149bc",
+    "archived": true
+  },
+  "tests": [
+    {
+      "test": "test_add_component_does_not_create_a_missing_entity",
+      "evidence_kind": "edge case mentioned",
+      "trace_part": "reasoning",
+      "span": "add_component() creates entities if they don't exist, violating Single Responsibility Principle",
+      "span_verbatim_in_trace": "yes",
+      "confidence": "high",
+      "note": "Agent named the auto-create behavior but left it; tester checked add_component on a made-up entity raises.",
+      "human_checked": true
+    },
+    {
+      "test": "test_add_component_does_not_resurrect_a_deleted_entity",
+      "evidence_kind": "edge case mentioned",
+      "trace_part": "reasoning",
+      "span": "add_component() creates entities if they don't exist, violating Single Responsibility Principle",
+      "span_verbatim_in_trace": "yes",
+      "confidence": "high",
+      "note": "Same behavior, applied to a deleted entity.",
+      "human_checked": false
+    }
+  ]
+}

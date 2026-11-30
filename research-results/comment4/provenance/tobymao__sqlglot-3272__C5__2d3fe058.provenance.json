@@ -1,0 +1,26 @@
+{
+  "schema": "ttg-test-provenance/0.1",
+  "task": "tobymao__sqlglot-3272",
+  "test_file": "tests/dialects/test_ttg_generated.py",
+  "test_file_sha256": "385a48ba79602876243ca53b0257e5277625067a619d6c2bb9cda6cbd2eedf48",
+  "producer": "Qwen3-Coder-480B (OpenHands)",
+  "tester": "Kimi-K3.1-Pro",
+  "condition": "C5",
+  "trace": {
+    "trajectory_id": "chatcmpl-f503253670a70d48269e3f022d3fe058",
+    "sha256": "f0270ebdc84da578517f1f04611412e3c2ce6e829d9582fd07b99514d109f56c",
+    "archived": true
+  },
+  "tests": [
+    {
+      "test": "test_mysql_existing_index_syntax_still_roundtrips[CREATE",
+      "evidence_kind": "unchecked assumption",
+      "trace_part": "reasoning",
+      "span": "The base parser's `_parse_unique` method calls `self._parse_schema()` directly on line 4686. I need to override this method in the MySQL parser as well.",
+      "span_verbatim_in_trace": "yes",
+      "confidence": "medium",
+      "note": "Agent decided to override a shared parser method without re-running the suite; tester checked old index syntax still round-trips.",
+      "human_checked": true
+    }
+  ]
+}

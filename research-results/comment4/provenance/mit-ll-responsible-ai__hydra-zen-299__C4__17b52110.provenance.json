@@ -1,0 +1,46 @@
+{
+  "schema": "ttg-test-provenance/0.1",
+  "task": "mit-ll-responsible-ai__hydra-zen-299",
+  "test_file": "tests/test_launch/test_ttg_generated.py",
+  "test_file_sha256": "fcffd7c7c0a706d9090319951ac7b6f1ebc3cb8cf05687a338c9ded9c5c962a6",
+  "producer": "Qwen3-Coder-480B (OpenHands)",
+  "tester": "Kimi-K3.1-Pro",
+  "condition": "C4",
+  "trace": {
+    "trajectory_id": "chatcmpl-e039d69f06841ec9ecb650f117b52110",
+    "sha256": "f7393a7e4cf23a04f3c7f6f10bb1004f83fd3e461cf6957d9b66215fbb9eb4f9",
+    "archived": true
+  },
+  "tests": [
+    {
+      "test": "test_default_factories_coexist_with_required_and_regular_fields",
+      "evidence_kind": "agent test or command",
+      "trace_part": "tool output",
+      "span": "Testing simple dataclass with factory field...   FAILED: MissingMandatoryValue: Missing mandatory value: x",
+      "span_verbatim_in_trace": "yes",
+      "confidence": "high",
+      "note": "The agent's own check failed with a missing value for the factory field; tester asserted the field is populated.",
+      "human_checked": true
+    },
+    {
+      "test": "test_default_factory_field_is_populated_and_instantiable",
+      "evidence_kind": "agent test or command",
+      "trace_part": "tool output",
+      "span": "Testing simple dataclass with factory field...   FAILED: MissingMandatoryValue: Missing mandatory value: x",
+      "span_verbatim_in_trace": "yes",
+      "confidence": "high",
+      "note": "The agent's own check failed with a missing value for the factory field; tester asserted the field is populated.",
+      "human_checked": false
+    },
+    {
+      "test": "test_default_factory_field_with_partial_builds",
+      "evidence_kind": "agent test or command",
+      "trace_part": "tool output",
+      "span": "Testing simple dataclass with factory field...   FAILED: MissingMandatoryValue: Missing mandatory value: x",
+      "span_verbatim_in_trace": "yes",
+      "confidence": "high",
+      "note": "The agent's own check failed with a missing value for the factory field; tester asserted the field is populated.",
+      "human_checked": false
+    }
+  ]
+}
