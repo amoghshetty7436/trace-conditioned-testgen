@@ -1,0 +1,26 @@
+{
+  "schema": "ttg-test-provenance/0.1",
+  "task": "twisted__towncrier-594",
+  "test_file": "src/towncrier/test/test_ttg_generated.py",
+  "test_file_sha256": "d750e1495ded36eb4b4d35894975f0e8ad17e813d487c28ec6362e4f902e9935",
+  "producer": "Qwen3-Coder-480B (OpenHands)",
+  "tester": "Kimi-K3.1-Pro",
+  "condition": "C5",
+  "trace": {
+    "trajectory_id": "chatcmpl-d9e6c25d326ae36293f943d873eb91b9",
+    "sha256": "9a0094a74a1d7271043ea0a4431f5a66b1e5d213d7a043c69facb2fd18edd7c0",
+    "archived": true
+  },
+  "tests": [
+    {
+      "test": "test_real_editor_receives_rst_file_with_initial_content_and_no_leftover",
+      "evidence_kind": "agent test or command",
+      "trace_part": "tool call",
+      "span": "with mock.patch(\"click.edit\") as mock_edit:",
+      "span_verbatim_in_trace": "yes",
+      "confidence": "high",
+      "note": "Agent's updated tests mock click.edit; tester ran a real (fake-binary) editor through click.edit.",
+      "human_checked": false
+    }
+  ]
+}

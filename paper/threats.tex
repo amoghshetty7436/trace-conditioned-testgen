@@ -1,0 +1,27 @@
+\textbf{Construct validity.} The resolved label decides whether a flag is a catch or a false alarm. Benchmark tests
+miss bugs, so some ``false alarms'' are real bugs; in the pilot, 8 of 11 flags on correct patches were real bugs on
+manual review. False-alarm rates are therefore upper bounds, and the \RQ{5} triage ground truth is noisy in the same
+direction. Mutation score measures how well tests pin down the gold patch's added lines; it is a proxy for
+fault-detection power, and its relation to real faults is confounded by suite size~\cite{papadakis2018subsuming},
+which we control for in the regression. Our equivalence handling (TCE plus a killable denominator) can overstate
+scores if a mutant is killable only by tests that encode an incidental detail. Scores also depend on how files with tests failing on the human fix are
+counted; Table~\ref{tab:sens} shows that this choice decides whether conditions differ at all.
+
+The human reference score (\MutHuman\%) favours the hidden tests twice over: they were written with the
+gold patch in view, and killable mutants are defined over a pool that includes them. A suite's misses count only
+when some other test kills the mutant; a generated file's misses are often exposed by the strong human tests,
+while the human tests' misses are exposed only by the weaker generated files. The gap is therefore an upper
+bound.
+
+\textbf{Internal validity.} Each condition has one seed, so differences of a few tasks are within run-to-run noise.
+The C5 rerun in \RQ{5} gives a direct estimate of that noise for Terra. The tester sees coverage feedback only on
+the patch's lines, the same in every condition. C3's summary is written by the tester model itself, so it mixes
+the trace with the model's reading of it. For X, the mismatched trace for 9 tasks came from the same project;
+removing them barely changes the result. In the mutation analysis, our statuses on unmutated $P_g$ match the
+recorded grading statuses for \MutFidelityPct\% of files, and the revert check passes on \MutRevertOK{} of
+\MutRevertN{} tasks where it applies.
+
+\textbf{External validity.} All traces come from one producer (Qwen3-Coder-480B in OpenHands) and all tasks are
+Python, with patches touching at most three files. Two testers is a small sample of models, and they disagree on
+\RQ{2}. Old tasks may be memorised by the testers, which would compress the effect of any context; results on the
+new tasks are reported separately where they differ. The reader in \RQ{5} is an LLM, not a developer.

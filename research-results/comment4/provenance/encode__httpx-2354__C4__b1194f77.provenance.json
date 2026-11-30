@@ -1,0 +1,36 @@
+{
+  "schema": "ttg-test-provenance/0.1",
+  "task": "encode__httpx-2354",
+  "test_file": "tests/test_ttg_generated.py",
+  "test_file_sha256": "acec654dd53e972886ba398cd413a0764e364b191a275f5f6b3ca2a58020ac9f",
+  "producer": "Qwen3-Coder-480B (OpenHands)",
+  "tester": "Kimi-K3.1-Pro",
+  "condition": "C4",
+  "trace": {
+    "trajectory_id": "chatcmpl-f79dce2693b8eaca2e832adfb1194f77",
+    "sha256": "9ab204a3b7a147ab54b51ac2c26f37105649bdb633ce158cc1b546d2c39eb540",
+    "archived": true
+  },
+  "tests": [
+    {
+      "test": "test_explicit_empty_merge_value_overrides_valueless_parameter[None]",
+      "evidence_kind": "agent test or command",
+      "trace_part": "tool output",
+      "span": "urlencode with empty string: a=123&bare= urlencode with None: a=123&bare=None",
+      "span_verbatim_in_trace": "yes",
+      "confidence": "medium",
+      "note": "The agent probed empty-string vs None encoding; tester checked an explicit empty/None value still gives \"token=\".",
+      "human_checked": true
+    },
+    {
+      "test": "test_explicit_empty_merge_value_overrides_valueless_parameter[]",
+      "evidence_kind": "agent test or command",
+      "trace_part": "tool output",
+      "span": "urlencode with empty string: a=123&bare= urlencode with None: a=123&bare=None",
+      "span_verbatim_in_trace": "yes",
+      "confidence": "medium",
+      "note": "The agent probed empty-string vs None encoding; tester checked an explicit empty/None value still gives \"token=\".",
+      "human_checked": false
+    }
+  ]
+}

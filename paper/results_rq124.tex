@@ -1,0 +1,96 @@
+\subsection{RQ1: Does the trace help catch wrong patches?}
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar, bar width=6pt, width=\columnwidth, height=46mm, ymin=0, ymax=55,
+  symbolic x coords={C1,C2,C3,C4,C5,X}, xtick=data, ylabel={wrong patches caught (\%)},
+  ylabel style={font=\footnotesize}, tick label style={font=\footnotesize},
+  legend style={font=\footnotesize, at={(0.5,1.02)}, anchor=south, draw=none, fill=none, legend columns=2, /tikz/every even column/.append style={column sep=6pt}},
+  axis lines*=left, ymajorgrids, grid style={gray!20}, enlarge x limits=0.1,
+  nodes near coords, nodes near coords style={font=\tiny, /pgf/number format/fixed, /pgf/number format/precision=0}]
+\addplot[fill=kimi, draw=none] coordinates {\KimiCatchCoords};
+\addplot[fill=terra, draw=none] coordinates {\TerraCatchCoords};
+\legend{Kimi (148 tasks), Terra (135 tasks)}
+\end{axis}
+\end{tikzpicture}
+\caption{Catch rate by condition. A run with no gradable test file counts as a miss.}
+\label{fig:catch}
+\end{figure}
+
+\begin{table}[t]
+\caption{Main results, one seed. Caught: wrong patches with a flagging test. FA: false alarms on correct
+patches. Locked: wrong-patch runs with a locked-in test. Paired exact McNemar tests on wrong patches.}
+\label{tab:main}
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Kimi ($n=148$)} & \multicolumn{3}{c}{Terra ($n=134$--$135$)} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Cond. & Caught & FA & Locked & Caught & FA & Locked \\
+\midrule
+\MainRows
+\bottomrule
+\end{tabular}
+
+\vspace{1mm}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Kimi} & \multicolumn{3}{c}{Terra} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Comparison & A only & B only & $p$ & A only & B only & $p$ \\
+\midrule
+\PairRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:catch} and Table~\ref{tab:main} give the results. Repository context alone (C2 over C1) helps
+both testers a little. Adding the trace helps Kimi: C3 and C5 each catch 69 of 148 wrong patches (46.6\%)
+against 58 for C2 (39.2\%) and 55 for C1 (37.2\%). Paired by task, C3 catches 20 patches that C2 misses and
+misses 9 that C2 catches ($p=0.061$); against C1 the gap is 22 to 8 ($p=0.016$). For Terra the raw trace is the
+best condition (48 of 134, 35.8\%), but its gain over C2 (45) is small and not significant; the trace summary and
+structured trace do not beat C2.
+
+The trace does not raise false alarms. Kimi's false-alarm rate is 10 to 14\% in every condition, and Terra's is
+lowest with the raw trace (5 of 134, 3.7\%, against 9 for C2). Locked-in tests stay common: 28 to 39\% of
+wrong-patch runs contain a test that encodes the agent's behaviour where it differs from the human fix. For Kimi
+the trace conditions lock in slightly less often than C1 and C2 (31 to 35\% against 36.5\%); for Terra the raw
+trace locks in most often (38.8\%, against 30.4\% for C2). A trace can point the tester at an unchecked assumption, but it can also
+persuade the tester that the agent's reading is the intended one.
+
+Most flags on ``correct'' patches are not false alarms in substance. An LLM adjudicator that saw the issue,
+both patches and the test labelled all 51 C4/C5 flags on correct patches as checks of required behaviour, most
+often a regression the agent introduced in behaviour the hidden tests do not exercise (for example, a
+\texttt{break} in an inner loop treated as a break of the outer loop in wemake-python-styleguide-1962). The
+adjudicator is lenient: it also labelled gspread-1229, which we judged a true false alarm by hand in the pilot.
+We therefore report flags on correct patches as an upper bound on false alarms.
+
+\textbf{Answer to RQ1.} With the trace, Kimi catches 7 to 9 points more wrong patches than with repository
+context alone, and Terra catches about the same; neither tester raises more false alarms. With one seed the
+Kimi gains are suggestive ($p\approx0.06$--$0.08$ against C2) rather than conclusive.
+
+\subsection{RQ2: Is it the trace's content or its length?}
+The mismatched control separates the two testers. For Terra, the matching raw trace beats a trace from another
+task by 11 points (35.8\% against 24.6\%): C5 catches 22 patches X misses and misses 7 that X catches ($p=0.008$).
+X is also worse than having no trace at all (C2 catches 16 patches X misses, X catches 4 that C2 misses,
+$p=0.012$): an irrelevant log distracts Terra. For Kimi, X does almost as well as the matching trace (65 against
+69 catches, $p=0.58$), and 49 of Kimi's X catches are bugs C1 or C2 also catch. Kimi seems to write more
+thorough tests whenever a long agent log is in front of it, whatever the log is about.
+
+\textbf{Answer to RQ2.} For Terra the gain depends on the trace's content; for Kimi, much of it does not. Whether
+the trace content matters depends on the tester.
+
+\subsection{RQ4: What in the trace led to the catch?}
+We took every strict trace-only catch for Kimi: a wrong patch flagged in C3, C4 or C5 but not in C1, C2 or X (13
+tasks, 18 runs). For each flagging test we looked for the span of the prompt it relies on. In 16 of 18 runs the
+test links to a specific span: the agent's own checks (6 runs; e.g.\ in hydra-zen-299 the agent's quick test
+printed a \texttt{MissingMandatoryValue} error for a field with a default factory and the agent moved on), unchecked
+assumptions (4; in markdownify-171 the agent chose an empty separator after first considering a bare
+\texttt{>}), doubts (3, all from the summary's Doubts section) and edge cases the agent named but never covered (3).
+No link came from a dead end or a reverted edit. We tagged runs with LLM help and checked 20 of the 29 tagged
+runs by hand, including all low- and medium-confidence tags; all 20 held up.
+
+\textbf{Answer to RQ4.} Trace-only catches come from what the agent verified or failed to verify, not from its
+exploration. This is the information the C3 summary is built to surface, and it is the information that is lost
+when the trace is discarded (\RQ{5}).

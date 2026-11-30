@@ -1,0 +1,56 @@
+{
+  "schema": "ttg-test-provenance/0.1",
+  "task": "tobymao__sqlglot-4546",
+  "test_file": "tests/test_ttg_generated.py",
+  "test_file_sha256": "af9e67f0c55435114e3a795eeb4ef33ef0f4b3845f11dda6f4b771f682284aa7",
+  "producer": "Qwen3-Coder-480B (OpenHands)",
+  "tester": "Kimi-K3.1-Pro",
+  "condition": "C4",
+  "trace": {
+    "trajectory_id": "chatcmpl-3218a034ea999e4f8f122a9f07611011",
+    "sha256": "bb683fc370c514cebd44569a48d44b42c65cbaf9ae688739480063734b284a69",
+    "archived": true
+  },
+  "tests": [
+    {
+      "test": "test_clickhouse_with_array_join_among_other_with_expressions",
+      "evidence_kind": "no trace link",
+      "trace_part": "none",
+      "span": "(issue example and variants)",
+      "span_verbatim_in_trace": "n/a",
+      "confidence": "high",
+      "note": "Same as C3: C1/C2 produced no test file.",
+      "human_checked": false
+    },
+    {
+      "test": "test_clickhouse_with_array_join_generated_sql_remains_parseable",
+      "evidence_kind": "no trace link",
+      "trace_part": "none",
+      "span": "(issue example and variants)",
+      "span_verbatim_in_trace": "n/a",
+      "confidence": "high",
+      "note": "Same as C3: C1/C2 produced no test file.",
+      "human_checked": false
+    },
+    {
+      "test": "test_clickhouse_with_array_join_issue_example",
+      "evidence_kind": "no trace link",
+      "trace_part": "none",
+      "span": "(issue example and variants)",
+      "span_verbatim_in_trace": "n/a",
+      "confidence": "high",
+      "note": "Same as C3: C1/C2 produced no test file.",
+      "human_checked": false
+    },
+    {
+      "test": "test_clickhouse_with_array_join_variants[WITH",
+      "evidence_kind": "no trace link",
+      "trace_part": "none",
+      "span": "(issue example and variants)",
+      "span_verbatim_in_trace": "n/a",
+      "confidence": "high",
+      "note": "Same as C3: C1/C2 produced no test file.",
+      "human_checked": false
+    }
+  ]
+}

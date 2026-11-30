@@ -1,0 +1,131 @@
+\subsection{RQ3: Do trace-conditioned tests pin down the fix better?}
+\textbf{Scale and checks.} We generated \MutGenerated{} mutants on the gold patches' added lines of \MutTasks{}
+tasks and ran \NMutants{} of them (after TCE and the per-task cap) against all \NFiles{} Kimi and Terra test files
+and the hidden human tests. \MutNoMut{} tasks have no mutable added line (their fix adds only imports, docstrings
+or test data). \NKillable{} mutants (\NKillablePct\%) are killed by at least one test in the pool; the scores below
+use these as the denominator. Both validity checks hold. The tests that pass on unmutated $P_g$ match the grading
+record in \MutFidelityPct\% of files (the rest differ by a few tests that are flaky, depend on time or hang in the
+sandbox, which the double baseline run and the per-file timeout drop), and the revert pseudo-mutant makes the hidden FAIL\_TO\_PASS tests fail in
+\MutRevertOK{} of \MutRevertN{} tasks where it applies, so every mutant reaches the code the tests import.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar, bar width=6pt, width=\columnwidth, height=46mm, ymin=40, ymax=95,
+  symbolic x coords={C1,C2,C3,C4,C5,X}, xtick=data, ylabel={mutation score (\%)},
+  ylabel style={font=\footnotesize}, tick label style={font=\footnotesize},
+  legend style={font=\footnotesize, at={(0.5,1.02)}, anchor=south, draw=none, fill=none, legend columns=3, /tikz/every even column/.append style={column sep=6pt}},
+  axis lines*=left, ymajorgrids, grid style={gray!20}, enlarge x limits=0.1,
+  nodes near coords, nodes near coords style={font=\tiny, /pgf/number format/fixed, /pgf/number format/precision=0}]
+\addplot[fill=kimi, draw=none] coordinates {\KimiMutCoords};
+\addplot[fill=terra, draw=none] coordinates {\TerraMutCoords};
+\addlegendimage{black, dashed, thick}
+\draw[black, dashed, thick] ({rel axis cs:0,0}|-{axis cs:C1,\MutHuman}) -- ({rel axis cs:1,0}|-{axis cs:C1,\MutHuman});
+\legend{Kimi, Terra, human tests (\MutHuman)}
+\end{axis}
+\end{tikzpicture}
+\caption{Mean mutation score per generated test file (killable mutants of the human fix). Dashed: the hidden
+human tests on the same mutants.}
+\label{fig:mut}
+\end{figure}
+
+\begin{table}[t]
+\caption{Mean mutation score (\%) per test file, by the patch the file was generated for. ``Usable only'' leaves
+out files with no test that passes on $P_g$. Best condition per row in bold.}
+\label{tab:mut}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Tester & Patch & C1 & C2 & C3 & C4 & C5 & X \\
+\midrule
+\MutRows
+\bottomrule
+\end{tabular}
+
+\vspace{1mm}
+\setlength{\tabcolsep}{2pt}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Kimi} & \multicolumn{3}{c}{Terra} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+A vs B & $\Delta$ [95\% CI] & A/B & $p$ & $\Delta$ [95\% CI] & A/B & $p$ \\
+\midrule
+\MutPairRows
+\bottomrule
+\end{tabular}}
+\vspace{1mm}
+
+\raggedright\scriptsize Lower part: per task, the mean score of the two files of condition A minus that of B, in
+points; A/B: tasks where A or B is higher; $p$: Wilcoxon signed-rank test on non-tied tasks.
+\end{table}
+
+\textbf{Under our main rule, the raw trace ranks first.} Figure~\ref{fig:mut} and Table~\ref{tab:mut} score each
+file on its tests that pass twice on $P_g$. Under this rule C5 is the best condition for both testers and beats the
+mismatched trace (Kimi \MutKimiCfiveXd{} points, $p=\MutKimiCfiveXp$; Terra \MutTerraCfiveXd{}, $p=\MutTerraCfiveXp$),
+but its edge over repository context alone is not significant (Kimi \MutKimiCfiveCtwod{}, $p=\MutKimiCfiveCtwop$;
+Terra \MutTerraCfiveCtwod{}, $p=\MutTerraCfiveCtwop$).
+
+\textbf{That ranking does not survive a stricter treatment of partly failing files.} Many files mix tests that
+pass on the human fix with tests that fail on it: \KimiPartlyMin--\KimiPartlyMax\% of Kimi's files and
+\TerraPartlyMin--\TerraPartlyMax\% of Terra's, in every condition. (Files written for a wrong patch often contain
+locked-in tests, which fail on $P_g$ by definition.) The main rule scores such a file on its passing tests only,
+so a file with one passing test and five failing ones counts as fully usable. Table~\ref{tab:sens} gives two
+alternatives. Keeping only \emph{clean} files, where every collected test passes on $P_g$, all six conditions lie
+within two points of each other for both testers. Scoring a partly failing file as zero erases the differences too
+(C5 vs X: Kimi \StrictKimiCfiveXd{} points, $p=\StrictKimiCfiveXp$; Terra \StrictTerraCfiveXd{}, $p=\StrictTerraCfiveXp$).
+The differences under the main rule therefore come from how many tests in a file fail on the human fix and how
+partly failing files are counted, not from how thoroughly the passing tests check the fix. We read the
+condition differences in Table~\ref{tab:mut} as exploratory.
+
+\begin{table}[t]
+\caption{Sensitivity of the mean mutation score (\%) to the treatment of files with tests that fail on $P_g$.}
+\label{tab:sens}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Tester & Rule & C1 & C2 & C3 & C4 & C5 & X \\
+\midrule
+\SensRows
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{Generated tests are less adequate than the human tests but cover other ground.} The hidden tests score
+\MutHuman\%, above every condition. Yet \NGenOnly{} killable mutants (\NGenOnlyPct\%) are killed only by
+generated tests and by no hidden test, so the two suites are complementary. Statement deletion and constant
+replacement are the mutants most often left alive by everyone (Table~\ref{tab:ops}).
+
+\textbf{Mutation score goes with catching the real bug, under every rule.} Over the \ScN{} files written for
+wrong patches, the files that catch the bug have a mean score of \ScCaught\% against \ScMissed\% for those that miss
+it (point-biserial $r=\ScR$). In a logistic model of catching on mutation score and the log of the number of usable
+tests, the score keeps a clear effect (coefficient \ScCoef{}, $p<10^{-9}$). The association is weaker but still
+clear among clean files only ($r=\ScCleanR$, $n=\ScCleanN$) and with partly failing files scored as zero
+($r=\ScStrictR$).
+
+\textbf{Never-killed mutants.} Our mutator places edits by syntax-tree position and skips docstrings, so no
+mutant edits documentation text: docstrings are excluded explicitly, and edits to any other bare string statement
+compile to identical bytecode and are removed by TCE. We read a random sample of 30 mutants no test killed. We judged 8 equivalent or not
+observable through any public interface (changes to log messages, printed output or type annotations). Most of the
+rest change entries of constant tables (for example, the control-word map in striprtf) that no test reads; they are
+real gaps that neither the human nor the generated tests cover.
+
+\begin{table}[t]
+\caption{Mutants by operator: number run, share killed by any test, share killed by the hidden human tests.}
+\label{tab:ops}
+\centering\footnotesize
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Op. & Change & $n$ & Killable \% & Human \% \\
+\midrule
+\OpRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Answer to RQ3.} We find no robust difference in test adequacy between conditions. Under our main
+rule the raw trace ranks first and beats a mismatched trace, but the ranking disappears when partly failing files
+are dropped or scored as zero, so it reflects how many of a file's tests fail on the human fix rather than how
+well the passing tests pin it down. Mutation score is still associated with catching the agent's real bug under
+every rule.

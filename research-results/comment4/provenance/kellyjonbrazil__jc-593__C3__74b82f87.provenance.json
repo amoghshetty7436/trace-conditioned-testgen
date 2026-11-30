@@ -1,0 +1,26 @@
+{
+  "schema": "ttg-test-provenance/0.1",
+  "task": "kellyjonbrazil__jc-593",
+  "test_file": "tests/test_ttg_generated.py",
+  "test_file_sha256": "8b084f85262ddf44f5f65a3c5035d2a490cf0e73b71843d95d326c1abf550f7b",
+  "producer": "Qwen3-Coder-480B (OpenHands)",
+  "tester": "Kimi-K3.1-Pro",
+  "condition": "C3",
+  "trace": {
+    "trajectory_id": "chatcmpl-3be66dc921d98bb2c103fbb774b82f87",
+    "sha256": "db883b0aa9a2097310658aef77591a00a1dfb79ab6d86039377aacaeab17a8c5",
+    "archived": true
+  },
+  "tests": [
+    {
+      "test": "test_df_human_readable_suffixes_use_binary_multipliers",
+      "evidence_kind": "edge case mentioned",
+      "trace_part": "summary: edge cases",
+      "span": "Other suffixes: m, M, g, and G remain decimal by default",
+      "span_verbatim_in_trace": "yes",
+      "confidence": "high",
+      "note": "Agent deliberately kept M/G/T decimal; tester tested exactly those suffixes as binary.",
+      "human_checked": false
+    }
+  ]
+}

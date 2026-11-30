@@ -1,0 +1,26 @@
+{
+  "schema": "ttg-test-provenance/0.1",
+  "task": "tobymao__sqlglot-4148",
+  "test_file": "tests/dialects/test_ttg_generated.py",
+  "test_file_sha256": "88399fd27c512b604b9e2b868d8b7cb8f6ae68c5615045f5fdcbcdfc6c9b90c5",
+  "producer": "Qwen3-Coder-480B (OpenHands)",
+  "tester": "Kimi-K3.1-Pro",
+  "condition": "C3",
+  "trace": {
+    "trajectory_id": "chatcmpl-c203d7e2daa06ee547c9262bb536e4d3",
+    "sha256": "632a164d07332a109a78a1c45d3ae5340262f21800031ffc29d3a351fd46f48d",
+    "archived": true
+  },
+  "tests": [
+    {
+      "test": "test_bigquery_range_inside_other_parameterized_types[SELECT",
+      "evidence_kind": "unchecked assumption",
+      "trace_part": "summary: assumptions",
+      "span": "Existing nested-`DataType` generation should serialize BigQuery `RANGE` with angle brackets without generator changes.",
+      "span_verbatim_in_trace": "yes",
+      "confidence": "medium",
+      "note": "Tester nested RANGE inside ARRAY/STRUCT, where that assumption matters. Also caught with X.",
+      "human_checked": true
+    }
+  ]
+}

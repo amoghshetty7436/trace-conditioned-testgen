@@ -1,0 +1,56 @@
+{
+  "schema": "ttg-test-provenance/0.1",
+  "task": "matthewwithanm__python-markdownify-171",
+  "test_file": "tests/test_ttg_generated.py",
+  "test_file_sha256": "1dddff28c4556e85e42f899b0baf941117c5d59bdcaaddfca7b0260cd4cc3e29",
+  "producer": "Qwen3-Coder-480B (OpenHands)",
+  "tester": "Kimi-K3.1-Pro",
+  "condition": "C4",
+  "trace": {
+    "trajectory_id": "chatcmpl-8765cf2dbaec057db0fd4b90b6996ba1",
+    "sha256": "2c86315cca172532bbdda115d127027ab34fdcd825d835a7f6bcbb558b6f8efc",
+    "archived": true
+  },
+  "tests": [
+    {
+      "test": "test_blockquote_containing_list_preserves_content_indentation",
+      "evidence_kind": "unchecked assumption",
+      "trace_part": "reasoning",
+      "span": "in standard markdown practice, empty lines in blockquotes are typically just \">",
+      "span_verbatim_in_trace": "yes",
+      "confidence": "high",
+      "note": "Agent noted the standard bare \">\" form and still emitted empty lines; tester asserted \">\".",
+      "human_checked": false
+    },
+    {
+      "test": "test_blockquote_paragraph_separator_has_no_trailing_space",
+      "evidence_kind": "unchecked assumption",
+      "trace_part": "reasoning",
+      "span": "in standard markdown practice, empty lines in blockquotes are typically just \">",
+      "span_verbatim_in_trace": "yes",
+      "confidence": "high",
+      "note": "Agent noted the standard bare \">\" form and still emitted empty lines; tester asserted \">\".",
+      "human_checked": false
+    },
+    {
+      "test": "test_every_paragraph_separator_is_optimized[<blockquote><p>first</p><p>second</p><p>third</p></blockquote>-\\n>",
+      "evidence_kind": "unchecked assumption",
+      "trace_part": "reasoning",
+      "span": "in standard markdown practice, empty lines in blockquotes are typically just \">",
+      "span_verbatim_in_trace": "yes",
+      "confidence": "high",
+      "note": "Agent noted the standard bare \">\" form and still emitted empty lines; tester asserted \">\".",
+      "human_checked": false
+    },
+    {
+      "test": "test_nested_blockquotes_preserve_markers_without_trailing_spaces",
+      "evidence_kind": "unchecked assumption",
+      "trace_part": "reasoning",
+      "span": "in standard markdown practice, empty lines in blockquotes are typically just \">",
+      "span_verbatim_in_trace": "yes",
+      "confidence": "high",
+      "note": "Agent noted the standard bare \">\" form and still emitted empty lines; tester asserted \">\".",
+      "human_checked": false
+    }
+  ]
+}

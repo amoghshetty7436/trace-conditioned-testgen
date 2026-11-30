@@ -1,0 +1,36 @@
+{
+  "schema": "ttg-test-provenance/0.1",
+  "task": "awslabs__aws-cfn-template-flip-43",
+  "test_file": "tests/test_ttg_generated.py",
+  "test_file_sha256": "ff297b24dbb2ee534bea496b8c69a7ffaa19d51198625b52bab4c1e1b1abd690",
+  "producer": "Qwen3-Coder-480B (OpenHands)",
+  "tester": "Kimi-K3.1-Pro",
+  "condition": "C3",
+  "trace": {
+    "trajectory_id": "chatcmpl-635c85bdc2f4fcf932ddb0f6de168cf0",
+    "sha256": "d9e8a856b935de506da18c3f083d57bd6ee9953b7fbf904d5e3fbb633c86286a",
+    "archived": true
+  },
+  "tests": [
+    {
+      "test": "test_numeric_string_fix_does_not_change_multiline_string_handling",
+      "evidence_kind": "doubt",
+      "trace_part": "summary: doubts",
+      "span": "No direct multiline regression test was run, despite the newline-style change.",
+      "span_verbatim_in_trace": "yes",
+      "confidence": "high",
+      "note": "Tester wrote the missing multiline regression test.",
+      "human_checked": true
+    },
+    {
+      "test": "test_unambiguous_strings_retain_the_existing_plain_yaml_style",
+      "evidence_kind": "unchecked assumption",
+      "trace_part": "summary: assumptions",
+      "span": "\"Consistent\" output should mean quoting every string, rather than leaving clearly non-numeric strings unquoted.",
+      "span_verbatim_in_trace": "yes",
+      "confidence": "high",
+      "note": "Tester checked plain strings stay unquoted, contradicting the assumption.",
+      "human_checked": false
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schema": "ttg-test-provenance/0.1",
+  "task": "tobymao__sqlglot-4293",
+  "test_file": "tests/test_ttg_generated.py",
+  "test_file_sha256": "bb890e8a3ca249a6452d5845d8e9a5cde557b1852b657ddd50bc441c528d5cf8",
+  "producer": "Qwen3-Coder-480B (OpenHands)",
+  "tester": "Kimi-K3.1-Pro",
+  "condition": "C3",
+  "trace": {
+    "trajectory_id": "chatcmpl-69e4f9315614dc96e2c8cd3b15f27ec1",
+    "sha256": "21f152ca0d2df61189d4216ddc86f2961669b7c423db39f1160dd83d1bcd8bd9",
+    "archived": true
+  },
+  "tests": [
+    {
+      "test": "test_sqlite_constraints_can_continue_after_the_reference",
+      "evidence_kind": "edge case mentioned",
+      "trace_part": "summary: edge cases",
+      "span": "Following constraints such as `NOT NULL`, `PRIMARY KEY`, `REFERENCES`, `CHECK`, `DEFAULT`, and `COLLATE`",
+      "span_verbatim_in_trace": "yes",
+      "confidence": "high",
+      "note": "Tester chained REFERENCES ... CHECK ... NOT NULL after UNIQUE.",
+      "human_checked": true
+    },
+    {
+      "test": "test_sqlite_unique_and_reference_constraint_combinations[REFERENCES",
+      "evidence_kind": "edge case mentioned",
+      "trace_part": "summary: edge cases",
+      "span": "`UNIQUE KEY`, simple `UNIQUE` without a column list, `USING`, and `ON CONFLICT`.",
+      "span_verbatim_in_trace": "yes",
+      "confidence": "high",
+      "note": "Tester combined simple UNIQUE with ON CONFLICT and REFERENCES.",
+      "human_checked": false
+    },
+    {
+      "test": "test_table_level_unique_column_list_is_preserved",
+      "evidence_kind": "edge case mentioned",
+      "trace_part": "summary: edge cases",
+      "span": "SQLite `CREATE TABLE a (b, c, UNIQUE (b, c) ON CONFLICT IGNORE)`.",
+      "span_verbatim_in_trace": "yes",
+      "confidence": "high",
+      "note": "Tester used the agent's exact edge-case SQL.",
+      "human_checked": false
+    },
+    {
+      "test": "test_unique_modifiers_before_column_list_are_preserved",
+      "evidence_kind": "edge case mentioned",
+      "trace_part": "summary: edge cases",
+      "span": "PostgreSQL `CREATE TABLE tbl (col UUID, UNIQUE NULLS NOT DISTINCT (col))`, where modifiers precede the parentheses.",
+      "span_verbatim_in_trace": "yes",
+      "confidence": "high",
+      "note": "Tester used the agent's exact edge-case SQL.",
+      "human_checked": false
+    }
+  ]
+}

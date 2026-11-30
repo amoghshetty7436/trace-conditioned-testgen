@@ -48,6 +48,7 @@ from pilot import PRELUDE_SH, RESULT_LINE, as_list, docker, image_name, new_file
 from sandbox import added_lines, check, clean, clean_tag
 
 CONDITIONS = ["C1", "C2", "C3", "C4", "C5", "X"]
+EXTRA_CONDITIONS = ["C5D"]  # run only when asked with --conditions
 ROUNDS = 3
 FILE_KEEP = 25_000      # chars read per changed file / related test file; the prompt limits below cut further
 RELATED_KEEP = 15_000
@@ -125,7 +126,25 @@ TRACE_HEADER = {
     "C4": "# The coding agent's work log, one line per action\n",
     "C5": "# The coding agent's work log (long parts cut)\n",
     "X": "# The coding agent's work log (long parts cut)\n",
+    "C5D": "# The coding agent's work log (long parts cut)\n",
 }
+
+# C5D: C5 plus a request to write down, in the test file, what the tests assume (comment 4 of the
+# progress-report review: the trace is gone once the tests are saved, so keep what it taught).
+DOCUMENT = """
+
+# Record what the tests assume
+The work log above will not be kept: anyone who reads this test file later sees only the file. \
+So make the file explain itself, without changing what the tests check:
+- Start the file with a comment block headed `Generator assumptions:` that lists, one per line, \
+each assumption about the intended behavior that the tests rely on and that the issue does not \
+state outright.
+- Give every test a short docstring that says what behavior it checks and why it is expected \
+(cite the issue where you can).
+- If a test was prompted by something in the work log (a check the agent ran, an edge case it \
+raised or left unhandled, a choice it made between alternatives), add a line to that docstring \
+starting with `Assumption:` that states the concrete fact in plain words, so it makes sense \
+without the log. Do not mention step numbers."""
 
 REVISE = """# Issue
 {issue}
@@ -307,8 +326,9 @@ def build_prompt(task, trace, condition: str, ctx: dict, trace_text: str, test_p
             extra += f"\n# README (start)\n```\n{ctx['readme'][:L['readme']]}\n```\n"
     if condition in TRACE_HEADER:
         extra += f"\n{TRACE_HEADER[condition]}```\n{traces.cut(trace_text, L['trace'])}\n```\n"
-    return TASK.format(issue=traces.cut(task.problem_statement, L["issue"]), diff=traces.cut(trace.model_patch, L["diff"]),
-                       files=describe_files(ctx["files"], L["files"]), extra=extra, test_path=test_path)
+    prompt = TASK.format(issue=traces.cut(task.problem_statement, L["issue"]), diff=traces.cut(trace.model_patch, L["diff"]),
+                         files=describe_files(ctx["files"], L["files"]), extra=extra, test_path=test_path)
+    return prompt + DOCUMENT if condition.endswith("D") else prompt
 
 
 def summary_for(trajectory_id: str, trajectory: list, cache_path: Path) -> str:
@@ -368,6 +388,7 @@ def run_case(task, trace, condition, seed, ctx, tag, cmd, data, prompt_size,
     trace_text = {"C3": lambda: summary_for(trace.trajectory_id, trajs[trace.trajectory_id], data / "pilot_summaries.jsonl"),
                   "C4": lambda: traces.render_structured(trajs[trace.trajectory_id]),
                   "C5": lambda: raw[trace.trajectory_id],
+                  "C5D": lambda: raw[trace.trajectory_id],
                   "X": lambda: raw[traces.mismatched(trace.trajectory_id, instance_of, lengths)]}
     text = trace_text[condition]() if condition in trace_text else ""
     prompt = build_prompt(task, trace, condition, ctx, text, test_path)

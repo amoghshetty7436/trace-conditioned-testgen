@@ -1,0 +1,36 @@
+{
+  "schema": "ttg-test-provenance/0.1",
+  "task": "tobymao__sqlglot-2794",
+  "test_file": "tests/dialects/test_ttg_generated.py",
+  "test_file_sha256": "9564bcbc8f4e6b0247b109798f600cbe6071834f595d67c5039c3d3467591cc8",
+  "producer": "Qwen3-Coder-480B (OpenHands)",
+  "tester": "Kimi-K3.1-Pro",
+  "condition": "C4",
+  "trace": {
+    "trajectory_id": "chatcmpl-0a9172eadb8e08685e5864f34c48041e",
+    "sha256": "2b85a52c1783d3e0dca578411c1309394e8bad45b449b8490b3a3cae3e5bf8a0",
+    "archived": true
+  },
+  "tests": [
+    {
+      "test": "test_tsql_translates_all_parts_of_a_composed_time_format",
+      "evidence_kind": "agent test or command",
+      "trace_part": "tool output",
+      "span": "TSQL output: SELECT FORMAT(a, CONCAT('%Y', '%m'))",
+      "span_verbatim_in_trace": "yes",
+      "confidence": "high",
+      "note": "The agent's own run showed DuckDB specifiers forwarded untranslated; tester checked every part is translated to .NET format.",
+      "human_checked": true
+    },
+    {
+      "test": "test_tsql_translates_literals_in_composed_time_format",
+      "evidence_kind": "agent test or command",
+      "trace_part": "tool output",
+      "span": "TSQL output: SELECT FORMAT(a, CONCAT('%Y', '%m'))",
+      "span_verbatim_in_trace": "yes",
+      "confidence": "high",
+      "note": "Same output; tester asserted yyyy/MM instead of %Y/%m.",
+      "human_checked": false
+    }
+  ]
+}

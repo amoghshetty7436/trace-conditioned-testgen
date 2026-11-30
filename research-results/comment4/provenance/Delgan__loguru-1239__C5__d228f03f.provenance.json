@@ -1,0 +1,26 @@
+{
+  "schema": "ttg-test-provenance/0.1",
+  "task": "Delgan__loguru-1239",
+  "test_file": "tests/test_ttg_generated.py",
+  "test_file_sha256": "08eb9a640fa8b80e9991d43dd75c1b7f0c00e1635fc464287e13aaeb9ef064a6",
+  "producer": "Qwen3-Coder-480B (OpenHands)",
+  "tester": "Kimi-K3.1-Pro",
+  "condition": "C5",
+  "trace": {
+    "trajectory_id": "chatcmpl-a614a808d0e40c24c3ba4d33d228f03f",
+    "sha256": "28fb7a8ef55d2df371f25a64d5b01cf770a86dda3aff4e898a7468cf568baab5",
+    "archived": true
+  },
+  "tests": [
+    {
+      "test": "test_recursion_compacts_despite_different_diagnosed_values",
+      "evidence_kind": "no trace link",
+      "trace_part": "none",
+      "span": "(cut raw trace shows only setup and file listings; diagnose appears only as a directory name)",
+      "span_verbatim_in_trace": "n/a",
+      "confidence": "medium",
+      "note": "Same idea as the C4 catch, but nothing in this rendering points at it. Also caught with X.",
+      "human_checked": true
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "ttg-test-provenance/0.1",
+  "task": "lucianopaz__compress_pickle-28",
+  "test_file": "tests/test_ttg_generated.py",
+  "test_file_sha256": "06db1329e83dd4d651cc9b08a3b04139ef47534150e6c092a65a7309c23c93b7",
+  "producer": "Qwen3-Coder-480B (OpenHands)",
+  "tester": "Kimi-K3.1-Pro",
+  "condition": "C4",
+  "trace": {
+    "trajectory_id": "chatcmpl-2f772bd22deae5b727b615f30a936dee",
+    "sha256": "3b10106a6bbe1c0c6076212c4ce9081f96c1b98d823fa753e80a16fd977efe54",
+    "archived": true
+  },
+  "tests": [
+    {
+      "test": "test_simple_registered_extension_is_not_removed[pickle-.pkl]",
+      "evidence_kind": "no trace link",
+      "trace_part": "none",
+      "span": "(nearest: step 55 edge-case script, cut off before its cases)",
+      "span_verbatim_in_trace": "n/a",
+      "confidence": "low",
+      "note": "The .pkl + pickle case does not appear in the trace Kimi saw; could come from the issue and code alone.",
+      "human_checked": true
+    }
+  ]
+}

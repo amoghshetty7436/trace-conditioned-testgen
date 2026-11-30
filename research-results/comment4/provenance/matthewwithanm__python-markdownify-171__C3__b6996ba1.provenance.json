@@ -1,0 +1,56 @@
+{
+  "schema": "ttg-test-provenance/0.1",
+  "task": "matthewwithanm__python-markdownify-171",
+  "test_file": "tests/test_ttg_generated.py",
+  "test_file_sha256": "5ee7231599de40321ffa674eacb0b350048428f4fdd0af55da047acc7f968e1f",
+  "producer": "Qwen3-Coder-480B (OpenHands)",
+  "tester": "Kimi-K3.1-Pro",
+  "condition": "C3",
+  "trace": {
+    "trajectory_id": "chatcmpl-8765cf2dbaec057db0fd4b90b6996ba1",
+    "sha256": "2c86315cca172532bbdda115d127027ab34fdcd825d835a7f6bcbb558b6f8efc",
+    "archived": true
+  },
+  "tests": [
+    {
+      "test": "test_blockquote_blank_lines_have_no_trailing_space",
+      "evidence_kind": "unchecked assumption",
+      "trace_part": "summary: assumptions",
+      "span": "Interpreted the issue as requiring completely empty blockquote separator lines, after initially considering a bare `\">\"`.",
+      "span_verbatim_in_trace": "yes",
+      "confidence": "high",
+      "note": "Tester asserted the bare \">\" separator the agent considered and rejected (doubt also listed).",
+      "human_checked": true
+    },
+    {
+      "test": "test_every_separator_between_multiple_paragraphs_is_optimized[<blockquote><p>1</p><p>2</p><p>3</p></blockquote>-\\n>",
+      "evidence_kind": "unchecked assumption",
+      "trace_part": "summary: assumptions",
+      "span": "Interpreted the issue as requiring completely empty blockquote separator lines, after initially considering a bare `\">\"`.",
+      "span_verbatim_in_trace": "yes",
+      "confidence": "high",
+      "note": "Tester asserted the bare \">\" separator the agent considered and rejected (doubt also listed).",
+      "human_checked": false
+    },
+    {
+      "test": "test_nested_blockquote_blank_lines_retain_all_markers_without_spaces",
+      "evidence_kind": "unchecked assumption",
+      "trace_part": "summary: assumptions",
+      "span": "Interpreted the issue as requiring completely empty blockquote separator lines, after initially considering a bare `\">\"`.",
+      "span_verbatim_in_trace": "yes",
+      "confidence": "high",
+      "note": "Tester asserted the bare \">\" separator the agent considered and rejected (doubt also listed).",
+      "human_checked": false
+    },
+    {
+      "test": "test_nonempty_lines_keep_meaningful_hard_break_spaces[<blockquote><p>one<br>two</p><p>three</p></blockquote>-\\n>",
+      "evidence_kind": "unchecked assumption",
+      "trace_part": "summary: assumptions",
+      "span": "Interpreted the issue as requiring completely empty blockquote separator lines, after initially considering a bare `\">\"`.",
+      "span_verbatim_in_trace": "yes",
+      "confidence": "high",
+      "note": "Tester asserted the bare \">\" separator the agent considered and rejected (doubt also listed).",
+      "human_checked": false
+    }
+  ]
+}

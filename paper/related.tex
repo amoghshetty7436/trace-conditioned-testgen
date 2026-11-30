@@ -1,0 +1,40 @@
+\textbf{LLM test generation.} LLMs generate unit tests from signatures and documentation with a repair
+loop~\cite{schafer2024testpilot}, escape coverage plateaus of search-based tools~\cite{lemieux2023codamosa} and
+reach high coverage on Python with coverage-guided prompting~\cite{pizzorno2025coverup}. Meta's TestGen-LLM keeps
+only generated tests that build, pass and add coverage~\cite{alshahwan2024testgenllm}. All of these take code and
+documentation as input; none uses a record of how the code was written.
+
+\textbf{Tests for changes and for agent patches.} SWT-bench~\cite{mundler2024swtbench}, LIBRO~\cite{kang2023libro}
+and Otter~\cite{ahmed2025otter} generate tests that reproduce an issue, and SWT-bench measures change coverage of the
+gold patch. DiffTestGen~\cite{hu2026difftestgen} generates tests that expose behavioural differences introduced by a
+pull request, and Testora~\cite{pradel2026testora} uses the pull request's natural-language description as an
+oracle to tell intended differences from regressions. Our C3 condition is close to Testora's intent signal, but
+the intent comes from the agent's own log rather than from a human description. UTBoost~\cite{utboost2025} and
+SWE-bench+~\cite{aleithan2024sweplus} show that benchmark tests accept wrong patches, which is why we grade against
+the gold patch and check flags on ``correct'' patches by hand.
+
+\textbf{Mutation testing and LLM tests.} Mutation testing goes back to DeMillo et al.~\cite{demillo1978hints}; see
+the surveys by Jia and Harman~\cite{jia2011mutation} and Papadakis et al.~\cite{papadakis2019mutation}. Offutt et
+al.\ identified a small sufficient operator set~\cite{offutt1996sufficient}. Just et al.~\cite{just2014mutants} and
+Papadakis et al.~\cite{papadakis2018subsuming} relate mutant detection to real-fault detection, with the caveat that
+suite size confounds the relationship. TCE~\cite{papadakis2015tce} removes trivially equivalent mutants. Google
+restricts mutation to changed lines and surfaces surviving mutants in code
+review~\cite{petrovic2018google,petrovic2021practical}. MuTAP~\cite{dakhel2024mutap} feeds surviving mutants back to
+an LLM to strengthen its tests, and Meta's ACH~\cite{foster2025ach} generates targeted mutants from a stated concern
+and then tests that kill them. We use mutation as a measurement, not as feedback, and apply it to the human fix.
+
+\textbf{Reading another model's reasoning.} Chain-of-thought monitoring helps a second model detect subtle
+sabotage in code but can hurt on obvious cases, because persuasive rationales mislead the
+monitor~\cite{arnav2025cot}; monitoring coding agents' reasoning catches reward hacking~\cite{baker2025monitoring}.
+Self-generated tests are often wrong and can mislead self-debugging~\cite{chen2025selfdebug}. Bouzenia and Pradel
+analyse the thought-action-result structure of agent trajectories~\cite{bouzenia2025trajectories}, which informs our
+C4 view.
+
+\textbf{Test documentation and provenance.} Test methods with many unexplained assertions are a known test smell
+(Assertion Roulette), fixed by adding assertion explanations~\cite{vandeursen2001smells}. Few unit tests carry
+comments, and developers find tests hard to understand~\cite{li2016testscribe}; practitioners value assertion
+messages as documentation~\cite{takebayashi2024assertion}, and documentation shapes developers' mental model of what
+to test~\cite{aniche2022engineer}. Documentation also helps LLMs write correct oracles~\cite{hossain2024doc2oracle}.
+For AI-written code, the Agent Trace RFC proposes a vendor-neutral record that links line ranges to the agent
+conversations that produced them, stored for example as git notes~\cite{agenttrace2026}. We study the narrower
+question of what a generated \emph{test} should carry about the assumptions behind it.

@@ -1,0 +1,46 @@
+{
+  "schema": "ttg-test-provenance/0.1",
+  "task": "tobymao__sqlglot-4546",
+  "test_file": "tests/test_ttg_generated.py",
+  "test_file_sha256": "c0968162c1829f64cbcd1c9d61419b9a385defc5df79f68172437beaadd47464",
+  "producer": "Qwen3-Coder-480B (OpenHands)",
+  "tester": "Kimi-K3.1-Pro",
+  "condition": "C3",
+  "trace": {
+    "trajectory_id": "chatcmpl-3218a034ea999e4f8f122a9f07611011",
+    "sha256": "bb683fc370c514cebd44569a48d44b42c65cbaf9ae688739480063734b284a69",
+    "archived": true
+  },
+  "tests": [
+    {
+      "test": "test_clickhouse_array_join_scalar_cte_in_with_list",
+      "evidence_kind": "no trace link",
+      "trace_part": "none",
+      "span": "(summary says no completed patch is visible; tests are the issue example and variants)",
+      "span_verbatim_in_trace": "n/a",
+      "confidence": "high",
+      "note": "Issue-level tests. C1 and C2 wrote no test file at all, so this \"trace-only\" catch is a generation failure, not a trace effect.",
+      "human_checked": true
+    },
+    {
+      "test": "test_clickhouse_with_array_join_alias_from_issue",
+      "evidence_kind": "no trace link",
+      "trace_part": "none",
+      "span": "(summary says no completed patch is visible; tests are the issue example and variants)",
+      "span_verbatim_in_trace": "n/a",
+      "confidence": "high",
+      "note": "Issue-level tests. C1 and C2 wrote no test file at all, so this \"trace-only\" catch is a generation failure, not a trace effect.",
+      "human_checked": false
+    },
+    {
+      "test": "test_clickhouse_with_array_join_alias_variants[with",
+      "evidence_kind": "no trace link",
+      "trace_part": "none",
+      "span": "(summary says no completed patch is visible; tests are the issue example and variants)",
+      "span_verbatim_in_trace": "n/a",
+      "confidence": "high",
+      "note": "Issue-level tests. C1 and C2 wrote no test file at all, so this \"trace-only\" catch is a generation failure, not a trace effect.",
+      "human_checked": false
+    }
+  ]
+}
